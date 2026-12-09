@@ -28,11 +28,11 @@ jobs:
       - name: Lint
         run: pnpm lint
 
-      - name: Typecheck
-        run: pnpm typecheck
-
       - name: Production build
         run: pnpm build
+
+      - name: Typecheck
+        run: pnpm typecheck
 
       - name: Validate curriculum & provenance
         run: pnpm validate:content
@@ -45,9 +45,6 @@ jobs:
 
       - name: MCP Apps conformance tests
         run: pnpm test:conformance
-
-      - name: Production build
-        run: pnpm build
 
       - name: Dependency audit
         run: pnpm audit --audit-level=high || true
