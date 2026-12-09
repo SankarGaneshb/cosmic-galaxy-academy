@@ -1,0 +1,34 @@
+[
+  {
+    "id": "cit-esa-ngc1300",
+    "title": "Hubble's Barred Spiral Galaxy NGC 1300 (opo0501a)",
+    "source": "ESA/Hubble & NASA, The Hubble Heritage Team (STScI/AURA)",
+    "url": "https://esahubble.org/images/opo0501a/",
+    "licence": "CC BY 4.0",
+    "accessedAt": "2026-12-08"
+  },
+  {
+    "id": "cit-nasa-galaxies",
+    "title": "Galaxies: Types, Structure, and Star Formation",
+    "source": "NASA Science — Universe",
+    "url": "https://science.nasa.gov/universe/galaxies/",
+    "licence": "NASA Public Domain",
+    "accessedAt": "2026-12-08"
+  },
+  {
+    "id": "cit-stsci-filters",
+    "title": "How Astronomers Create Color Images from Telescope Data",
+    "source": "Space Telescope Science Institute (STScI) / HubbleSite",
+    "url": "https://hubblesite.org/contents/articles/how-hubble-images-are-made",
+    "licence": "NASA/STScI Public Domain",
+    "accessedAt": "2026-12-08"
+  },
+  {
+    "id": "cit-galaxy-morphology",
+    "title": "Galaxy Morphology and Classification (Hubble Sequence & Bars)",
+    "source": "ESA/Hubble Educational Resources",
+    "url": "https://esahubble.org/science/galaxies/",
+    "licence": "CC BY 4.0",
+    "accessedAt": "2026-12-08"
+  }
+]

@@ -1,0 +1,17 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - ACADEMY_AI_PROVIDER=${ACADEMY_AI_PROVIDER:-deterministic}
+  mcp-server:
+    build:
+      context: .
+      dockerfile: apps/mcp-server/Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - ACADEMY_AI_PROVIDER=${ACADEMY_AI_PROVIDER:-deterministic}

@@ -1,0 +1,56 @@
+[
+  {
+    "id": "chunk-studio-1",
+    "moduleSlug": "galaxy-drawing-studio",
+    "depth": "discover",
+    "claimType": "curriculum_concept",
+    "text": "A galaxy drawing is a simplified illustration. Real stars are giant spheres of plasma and are not physically star-shaped.",
+    "tags": ["illustration", "stars", "galaxy drawing studio"],
+    "citationIds": ["cit-nasa-galaxies"]
+  },
+  {
+    "id": "chunk-morph-1",
+    "moduleSlug": "meet-the-galaxies",
+    "depth": "understand",
+    "claimType": "curriculum_concept",
+    "text": "Galaxies are commonly grouped into spiral, barred spiral, elliptical, and irregular morphologies. Barred spirals like NGC 1300 feature a central stellar bar with spiral arms emerging from its ends.",
+    "tags": ["morphology", "barred spiral", "ngc 1300", "spiral", "elliptical", "irregular"],
+    "citationIds": ["cit-galaxy-morphology", "cit-esa-ngc1300"]
+  },
+  {
+    "id": "chunk-obs-1",
+    "moduleSlug": "astronomical-observer",
+    "depth": "understand",
+    "claimType": "observable_evidence",
+    "text": "The Hubble ACS/WFC mosaic of NGC 1300 (opo0501a) combines four filters: F435W (blue), F555W (green), F814W (near-infrared), and F658N (H-alpha narrow-band). Bright foreground Milky Way stars show 4-point diffraction spikes caused by HST's secondary mirror support struts.",
+    "tags": ["hubble", "acs", "filters", "diffraction spikes", "ngc 1300", "opo0501a"],
+    "citationIds": ["cit-esa-ngc1300", "cit-stsci-filters"]
+  },
+  {
+    "id": "chunk-read-1",
+    "moduleSlug": "read-galaxy-image",
+    "depth": "understand",
+    "claimType": "observable_evidence",
+    "text": "In NGC 1300, visible structures include a bright central bulge with an inner grand-design spiral, a prominent straight stellar bar, two outer spiral arms, dark dust lanes, bright blue star-forming knots, and pinkish H-alpha knots.",
+    "tags": ["bulge", "bar", "spiral arms", "dust lanes", "knots", "ngc 1300"],
+    "citationIds": ["cit-esa-ngc1300", "cit-nasa-galaxies"]
+  },
+  {
+    "id": "chunk-read-2",
+    "moduleSlug": "read-galaxy-image",
+    "depth": "investigate",
+    "claimType": "scientific_interpretation",
+    "text": "Point sources with diffraction spikes in the NGC 1300 field are foreground Milky Way stars, while small extended smudges in the periphery are distant background galaxies rather than satellites of NGC 1300.",
+    "tags": ["foreground stars", "background galaxies", "projection", "ngc 1300"],
+    "citationIds": ["cit-esa-ngc1300"]
+  },
+  {
+    "id": "chunk-epistemic-1",
+    "moduleSlug": "observation-vs-interpretation",
+    "depth": "investigate",
+    "claimType": "uncertainty_boundary",
+    "text": "The processed NGC 1300 JPEG (opo0501a) uses non-linear stretched RGB intensities and lacks embedded FITS WCS headers. It does not support measuring exact stellar mass, dark-matter halo mass, spectroscopic redshift, exact distance, metallicity, or exact star-formation rate.",
+    "tags": ["uncertainty", "limitations", "mass", "redshift", "sfr", "evidence", "interpretation"],
+    "citationIds": ["cit-esa-ngc1300", "cit-stsci-filters"]
+  }
+]

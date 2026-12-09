@@ -1,0 +1,14 @@
+{
+  "id": "cosmic-galaxy-journey-v1",
+  "version": "1.0.0",
+  "title": "Exploring Galaxies: From First Sketch to Authentic Observation",
+  "description": "A six-module adaptive astronomy journey. Modules 1–5 form the Challenge-ready Galaxy MVP preparing learners to observe and interpret real Hubble data; Module 6 is staged for post-MVP expansion.",
+  "moduleSlugs": [
+    "galaxy-drawing-studio",
+    "meet-the-galaxies",
+    "astronomical-observer",
+    "read-galaxy-image",
+    "observation-vs-interpretation",
+    "cosmic-neighbourhood"
+  ]
+}

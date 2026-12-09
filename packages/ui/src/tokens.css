@@ -1,0 +1,63 @@
+:root {
+  --cga-bg: #070b18;
+  --cga-surface: #11182d;
+  --cga-surface-elevated: #192340;
+  --cga-border: #2a3960;
+  --cga-text: #f3f6ff;
+  --cga-text-muted: #b5c2e2;
+  --cga-accent: #67b7ff;
+  --cga-accent-strong: #93cfff;
+  --cga-gold: #f5c451;
+  --cga-success: #4ade80;
+  --cga-warning: #fbbf24;
+  --cga-focus: #ffd166;
+  --cga-radius: 12px;
+  --cga-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.cga-card {
+  background: var(--cga-surface);
+  border: 1px solid var(--cga-border);
+  border-radius: var(--cga-radius);
+  padding: 1.25rem;
+  color: var(--cga-text);
+  font-family: var(--cga-font-sans);
+}
+
+.cga-btn {
+  background: var(--cga-surface-elevated);
+  color: var(--cga-text);
+  border: 1px solid var(--cga-border);
+  border-radius: 8px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cga-btn:hover {
+  border-color: var(--cga-accent);
+}
+
+.cga-btn:focus-visible,
+.cga-input:focus-visible {
+  outline: 3px solid var(--cga-focus);
+  outline-offset: 2px;
+}
+
+.cga-btn-primary {
+  background: var(--cga-accent);
+  color: #061022;
+  border-color: var(--cga-accent-strong);
+}
+
+.cga-badge {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  border: 1px solid var(--cga-border);
+  background: var(--cga-surface-elevated);
+  color: var(--cga-gold);
+}

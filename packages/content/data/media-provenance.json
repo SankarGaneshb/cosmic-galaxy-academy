@@ -1,0 +1,73 @@
+[
+  {
+    "id": "hst-acs-ngc1300-opo0501a",
+    "title": "Hubble ACS/WFC Mosaic of Barred Spiral Galaxy NGC 1300",
+    "targetObject": "NGC 1300 (Barred Spiral Galaxy in Eridanus, J2000 RA 03h 19m 40.62s Dec -19° 24' 43.38\")",
+    "contentKind": "authentic_observation",
+    "observatory": "Hubble Space Telescope (HST)",
+    "instrument": "Advanced Camera for Surveys, Wide Field Channel (ACS/WFC)",
+    "filters": [
+      "F435W (Blue / B-band)",
+      "F555W (Green / V-band)",
+      "F814W (Red / Near-IR I-band)",
+      "F658N (Red / H-alpha + [N II] narrow-band)"
+    ],
+    "releaseId": "opo0501a",
+    "sourceUrl": "https://esahubble.org/images/opo0501a/",
+    "localAssetPath": "/assets/ngc1300/ngc1300-opo0501a.jpg",
+    "sha256": "2545384BEA9E6D6C1BF15031CB1A20548A4E4B66EDBFD61E5A9A33C5F52065B7",
+    "dimensions": {
+      "width": 6637,
+      "height": 3787
+    },
+    "fieldOfViewArcmin": "5.54 x 3.16 arcminutes",
+    "licence": "CC BY 4.0 (ESA/Hubble) / NASA & STScI Public Domain",
+    "requiredCredit": "NASA, ESA, and The Hubble Heritage Team (STScI/AURA)",
+    "processingNotes": "Processed colour-composite mosaic combining four ACS/WFC filters into visible RGB. Non-linear dynamic range stretching and mosaic stitching applied; JPEG RGB values are not calibrated flux units.",
+    "knownArtefacts": [
+      "4-point diffraction spikes around bright foreground Milky Way stars caused by HST secondary mirror support struts.",
+      "JPEG compression and non-linear colour stretching prevent quantitative photometry.",
+      "Dust lanes obscure parts of the inner bar and spiral arms.",
+      "No embedded FITS WCS header; exact North/East orientation and angular scale cannot be read from pixel coordinates alone."
+    ],
+    "unsupportedInferences": [
+      "Exact stellar mass, dark matter halo mass, or rotation curve velocity.",
+      "Spectroscopic redshift, exact distance, or chemical metallicity.",
+      "Exact star-formation rate (SFR) in solar masses per year."
+    ],
+    "reviewedBy": "S Sivanandan (Independent Astronomy Reviewer)",
+    "reviewStatus": "approved"
+  },
+  {
+    "id": "academy-galaxy-studio-illustration",
+    "title": "Galaxy Drawing Studio Interactive Illustration",
+    "targetObject": "Simplified Conceptual Galaxy Model",
+    "contentKind": "illustration",
+    "observatory": "None (Learner-created conceptual diagram)",
+    "instrument": "Interactive Canvas / SVG Illustration",
+    "filters": [
+      "Conceptual colour palette (not calibrated astronomical filters)"
+    ],
+    "releaseId": "academy-studio-v1",
+    "sourceUrl": "https://github.com/SankarGaneshb/cosmic-galaxy-academy",
+    "localAssetPath": "/studio",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "dimensions": {
+      "width": 800,
+      "height": 600
+    },
+    "fieldOfViewArcmin": "Conceptual (not to scale)",
+    "licence": "MIT / CC BY 4.0",
+    "requiredCredit": "Perandam – Cosmic Galaxy Academy Ψ",
+    "processingNotes": "Conceptual illustration only. Real stars are giant spheres of plasma and are not physically star-shaped; 4-point spikes seen in telescope photos are optical diffraction artefacts.",
+    "knownArtefacts": [
+      "Cartoon star symbols are artistic shorthand, not physical star shapes.",
+      "Simplified spiral arms omit dust extinction, background galaxies, and projection effects."
+    ],
+    "unsupportedInferences": [
+      "Physical scale, brightness, or evolutionary history of real galaxies."
+    ],
+    "reviewedBy": "Academy Curriculum Team",
+    "reviewStatus": "approved"
+  }
+]

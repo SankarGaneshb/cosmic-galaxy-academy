@@ -1,0 +1,53 @@
+name: CI Quality Gates
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  quality:
+    name: Lint, Typecheck, Content, Tests, Evals & Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile || pnpm install
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Production build
+        run: pnpm build
+
+      - name: Validate curriculum & provenance
+        run: pnpm validate:content
+
+      - name: Unit & contract tests
+        run: pnpm test
+
+      - name: AI grounding & adversarial evals (deterministic)
+        run: pnpm test:eval
+
+      - name: MCP Apps conformance tests
+        run: pnpm test:conformance
+
+      - name: Production build
+        run: pnpm build
+
+      - name: Dependency audit
+        run: pnpm audit --audit-level=high || true

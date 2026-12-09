@@ -1,0 +1,89 @@
+[
+  {
+    "id": "chk-morphology-1",
+    "moduleSlug": "meet-the-galaxies",
+    "kind": "morphology",
+    "question": "In the Hubble image of NGC 1300, a bright straight structure crosses the centre and two main spiral arms extend from its ends. Which morphology best matches this visible structure?",
+    "hint": "Look at the central region: do the spiral arms wind directly from a round point, or from the ends of a straight bar?",
+    "allowUncertaintyNote": true,
+    "citationIds": ["cit-esa-ngc1300", "cit-galaxy-morphology"],
+    "options": [
+      {
+        "id": "opt-barred-spiral",
+        "label": "Barred spiral galaxy",
+        "isEvidenceSupported": true,
+        "feedback": "Supported by evidence! The prominent straight stellar bar feeding two outer spiral arms is the defining visual signature of a barred spiral galaxy."
+      },
+      {
+        "id": "opt-elliptical",
+        "label": "Elliptical galaxy",
+        "isEvidenceSupported": false,
+        "feedback": "Not supported by the image: elliptical galaxies appear smooth and featureless without prominent spiral arms or dust lanes."
+      },
+      {
+        "id": "opt-irregular",
+        "label": "Irregular galaxy",
+        "isEvidenceSupported": false,
+        "feedback": "Not supported by the image: NGC 1300 shows a clear, symmetric bar and two organised outer spiral arms rather than an irregular, unstructured shape."
+      }
+    ]
+  },
+  {
+    "id": "chk-observation-1",
+    "moduleSlug": "read-galaxy-image",
+    "kind": "observation",
+    "question": "You spot a bright point of light in the NGC 1300 image with four sharp cross-shaped spikes extending from it. What does this most likely represent?",
+    "hint": "Remember what happens when light from a point-like star passes around a telescope's mirror support struts.",
+    "allowUncertaintyNote": true,
+    "citationIds": ["cit-esa-ngc1300", "cit-stsci-filters"],
+    "options": [
+      {
+        "id": "opt-foreground-star",
+        "label": "A foreground Milky Way star showing optical diffraction spikes from Hubble's mirror supports",
+        "isEvidenceSupported": true,
+        "feedback": "Supported by evidence! Point-like foreground stars in our Milky Way produce 4-point diffraction spikes due to HST's secondary mirror support struts."
+      },
+      {
+        "id": "opt-star-shape",
+        "label": "A physically star-shaped star inside NGC 1300",
+        "isEvidenceSupported": false,
+        "feedback": "Not supported: real stars are spherical balls of plasma. The 4-point spikes are an optical diffraction artefact created inside the telescope."
+      },
+      {
+        "id": "opt-quasar-jet",
+        "label": "Four jets shooting out of a black hole at the exact same angle",
+        "isEvidenceSupported": false,
+        "feedback": "Not supported: the uniform 4-point cross orientation across bright point sources matches HST's mirror support geometry, not astrophysical jets."
+      }
+    ]
+  },
+  {
+    "id": "chk-evidence-1",
+    "moduleSlug": "observation-vs-interpretation",
+    "kind": "evidence_vs_interpretation",
+    "question": "Which statement can be directly supported by looking at the Hubble NGC 1300 colour-composite JPEG alone (without external spectroscopy or models)?",
+    "hint": "Think about what a 2D stretched RGB image shows directly versus physical quantities like mass, speed, or redshift.",
+    "allowUncertaintyNote": true,
+    "citationIds": ["cit-esa-ngc1300", "cit-stsci-filters"],
+    "options": [
+      {
+        "id": "opt-dark-lanes",
+        "label": "Dark, winding lanes trace along the central bar and inner spiral arms, contrasting with brighter blue and pinkish knots.",
+        "isEvidenceSupported": true,
+        "feedback": "Supported by evidence! Spatial structure, dark lane placement, and relative colour patterns are directly observable in the processed mosaic."
+      },
+      {
+        "id": "opt-redshift",
+        "label": "NGC 1300 has a spectroscopic redshift of z = 0.0052 and a total dark-matter halo mass of 10^12 solar masses.",
+        "isEvidenceSupported": false,
+        "feedback": "Not supported by this image alone: redshift and dark-matter halo mass cannot be read from a colour-composite JPEG and require spectroscopy and dynamical modelling."
+      },
+      {
+        "id": "opt-sfr",
+        "label": "The galaxy forms exactly 3.4 solar masses of new stars every year.",
+        "isEvidenceSupported": false,
+        "feedback": "Not supported by this image alone: non-linearly stretched RGB JPEG pixels are not calibrated flux units, so an exact star-formation rate cannot be measured from them."
+      }
+    ]
+  }
+]

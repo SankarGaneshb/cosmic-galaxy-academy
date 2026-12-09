@@ -1,0 +1,338 @@
+[
+  {
+    "id": "mod-1",
+    "slug": "galaxy-drawing-studio",
+    "order": 1,
+    "title": "Galaxy Drawing Studio",
+    "subtitle": "Create a simplified galaxy illustration and bridge to a real Hubble observation",
+    "status": "mvp_ready",
+    "challengeRelevant": true,
+    "learningObjectives": [
+      "Identify the core parts of a spiral galaxy: bright central bulge, disk, and spiral arms.",
+      "Distinguish between a learner-created illustration and an authentic telescope observation.",
+      "Understand that real stars are spherical plasma objects, not physically star-shaped."
+    ],
+    "activityType": "galaxy_drawing_studio",
+    "mediaAssetIds": ["academy-galaxy-studio-illustration", "hst-acs-ngc1300-opo0501a"],
+    "citationIds": ["cit-nasa-galaxies", "cit-esa-ngc1300"],
+    "depths": {
+      "discover": {
+        "summary": "Build your own galaxy sketch with a bright centre, swirling arms, and stars—then compare it to a real Hubble photo.",
+        "explanation": "A galaxy is a huge family of stars, gas, and dust held together by gravity. When we draw a galaxy, we often use star shapes and bright swirls as helpful symbols. In reality, stars are giant glowing spheres like our Sun, and real galaxies also contain dark lanes of cosmic dust.",
+        "keyTakeaways": [
+          "Galaxies are vast systems of stars, gas, and dust bound by gravity.",
+          "Drawings are illustrations that simplify real structures.",
+          "Real stars are spheres, not pointed star symbols."
+        ],
+        "guidedPrompts": [
+          "Place a bright central core on your canvas, then add two sweeping spiral arms.",
+          "Why do you think bright stars in telescope photos sometimes show four little spikes?"
+        ]
+      },
+      "understand": {
+        "summary": "Explore how simplified diagrams map to physical galaxy components: bulge, bar, disk, and spiral arms.",
+        "explanation": "In spiral and barred spiral galaxies, older stars often concentrate in a dense central bulge (and sometimes an elongated stellar bar), while younger, hotter stars and gas trace out spiral arms in a flattened disk. Your drawing captures this overall geometry, whereas a real Hubble image also reveals dust extinction, star-forming knots, and unrelated foreground stars.",
+        "keyTakeaways": [
+          "The central bulge hosts dense populations of stars.",
+          "Spiral arms are regions where gas compresses and new stars form.",
+          "Comparing an illustration with NGC 1300 highlights what diagrams leave out."
+        ],
+        "guidedPrompts": [
+          "Try adding a central bar before your spiral arms—how does it resemble NGC 1300?",
+          "Which features in a real telescope image cannot be captured by simple star icons?"
+        ]
+      },
+      "investigate": {
+        "summary": "Critically evaluate conceptual models versus calibrated multi-filter astronomical mosaics.",
+        "explanation": "Conceptual models isolate morphological components (bulge, bar, arms) to build intuition, but authentic observations like HST ACS/WFC NGC 1300 combine multiple optical and narrow-band filters (F435W, F555W, F814W, F658N) with non-linear stretching. Optical diffraction spikes around foreground Milky Way stars arise from the telescope's secondary mirror struts, not from the stars themselves.",
+        "keyTakeaways": [
+          "Models are abstractions; observations carry instrumental and processing signatures.",
+          "Diffraction spikes are an instrumental artefact of telescope optics.",
+          "Separating model shorthand from physical reality is foundational to observational astronomy."
+        ],
+        "guidedPrompts": [
+          "Compare your illustration's symmetry with the dust lanes and asymmetries in NGC 1300.",
+          "What evidence in a real image tells you whether a point source is a foreground star vs. a star cluster in the galaxy?"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mod-2",
+    "slug": "meet-the-galaxies",
+    "order": 2,
+    "title": "Meet the Galaxies",
+    "subtitle": "Recognise spiral, barred spiral, elliptical, and irregular galaxy forms",
+    "status": "mvp_ready",
+    "challengeRelevant": true,
+    "learningObjectives": [
+      "Distinguish spiral, barred spiral, elliptical, and irregular galaxy morphologies.",
+      "Recognise that a galaxy's apparent shape depends on both its structure and our viewing angle."
+    ],
+    "activityType": "morphology_explorer",
+    "mediaAssetIds": ["hst-acs-ngc1300-opo0501a"],
+    "citationIds": ["cit-nasa-galaxies", "cit-galaxy-morphology"],
+    "depths": {
+      "discover": {
+        "summary": "Meet the four main galaxy shapes: spirals, barred spirals, ellipticals, and irregulars.",
+        "explanation": "Galaxies come in amazing shapes! Spiral galaxies look like pinwheels. Barred spirals—like NGC 1300—have a bright straight bar across the middle with arms growing from the ends. Elliptical galaxies look like smooth, glowing ovals, and irregular galaxies have no single tidy shape.",
+        "keyTakeaways": [
+          "Spiral galaxies have swirling arms around a bright centre.",
+          "Barred spirals have a straight bar connecting the centre to the arms.",
+          "Ellipticals are smooth ovals; irregulars have patchy, asymmetric shapes."
+        ],
+        "guidedPrompts": [
+          "Look at NGC 1300: can you spot the straight bar across its bright centre?",
+          "How might a flat spiral galaxy look if we viewed it edge-on from the side?"
+        ]
+      },
+      "understand": {
+        "summary": "Connect galaxy morphology to stellar populations, gas content, and viewing geometry.",
+        "explanation": "Morphology reflects both physical structure and viewing angle. Spiral and barred spiral galaxies contain abundant cool gas and dust that fuel ongoing star formation in blue-tinted arms. Elliptical galaxies generally have less cold gas, older reddish stars, and random stellar orbits. Irregular galaxies often show active star formation triggered by gravitational interactions.",
+        "keyTakeaways": [
+          "Bars channel gas inward and shape grand-design spiral arms.",
+          "Colour differences (blue knots vs. golden-red bulges) reflect stellar age and temperature.",
+          "Viewing angle (face-on vs. edge-on) changes how a disk galaxy appears."
+        ],
+        "guidedPrompts": [
+          "Why does NGC 1300's central bulge look warmer/yellower than its outer blue spiral knots?",
+          "What makes an irregular galaxy different from a disturbed spiral?"
+        ]
+      },
+      "investigate": {
+        "summary": "Examine morphological classification criteria, bar-driven dynamics, and projection limits.",
+        "explanation": "Astronomers classify galaxies using visual and quantitative morphology (such as the Hubble-de Vaucouleurs sequence: E, S0, Sa–Sd, SBa–SBd, Irr). In barred spirals like NGC 1300 (classified SBbc), non-axisymmetric bar potentials redistribute angular momentum and drive gas along straight dust lanes toward the nuclear ring. However, single-band or stretched RGB images cannot by themselves measure 3D inclination without kinematic or multi-wavelength modelling.",
+        "keyTakeaways": [
+          "NGC 1300 is a prototypical barred spiral (SBbc) with inner grand-design structure.",
+          "Dust lanes trace shocks along the leading edges of stellar bars.",
+          "Visual morphology alone cannot determine total mass or 3D velocity fields."
+        ],
+        "guidedPrompts": [
+          "Trace the dark dust lanes along NGC 1300's bar—where do they meet the central bulge?",
+          "Which morphological properties can be observed directly vs. inferred from dynamics?"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mod-3",
+    "slug": "astronomical-observer",
+    "order": 3,
+    "title": "Become an Astronomical Observer",
+    "subtitle": "Understand what telescope images represent and how astronomers work with filters",
+    "status": "mvp_ready",
+    "challengeRelevant": true,
+    "learningObjectives": [
+      "Explain how telescope filters isolate specific wavelengths of light to create colour-composite images.",
+      "Identify common instrumental artefacts such as diffraction spikes and dust extinction."
+    ],
+    "activityType": "telescope_primer",
+    "mediaAssetIds": ["hst-acs-ngc1300-opo0501a"],
+    "citationIds": ["cit-stsci-filters", "cit-esa-ngc1300"],
+    "depths": {
+      "discover": {
+        "summary": "Learn how space telescopes take black-and-white pictures through colour filters and combine them.",
+        "explanation": "Space telescopes like Hubble don't snap a single colour photo like a phone camera. Instead, they take separate black-and-white pictures through special glass filters—one for blue light, one for green, and others for red or glowing hydrogen gas. Scientists then combine those layers into one detailed colour image.",
+        "keyTakeaways": [
+          "Telescope cameras record brightness through specific filters.",
+          "Combining filtered exposures reveals features invisible in a single snapshot.",
+          "Bright stars show 4-point spikes caused by the telescope's mirror supports."
+        ],
+        "guidedPrompts": [
+          "Find a bright star with a sharp cross-shaped spike in NGC 1300—remember, that cross comes from the telescope, not the star!",
+          "Why do astronomers use a special filter just for glowing hydrogen gas (H-alpha)?"
+        ]
+      },
+      "understand": {
+        "summary": "Interpret multi-filter Hubble ACS/WFC observations and non-linear image stretching.",
+        "explanation": "The Hubble ACS/WFC mosaic of NGC 1300 combines four filters: F435W (blue), F555W (visual green), F814W (near-infrared), and F658N (narrow-band H-alpha emission). Because galaxies span a huge range in brightness between the core and faint outer arms, astronomers apply non-linear stretching so both regions are visible at once.",
+        "keyTakeaways": [
+          "F435W, F555W, F814W, and F658N map distinct physical emission.",
+          "Non-linear stretching makes faint arms visible alongside the bright core.",
+          "JPEG press releases are visual mosaics, not raw calibrated flux measurements."
+        ],
+        "guidedPrompts": [
+          "Why can't we measure exact brightness ratios directly from a stretched JPEG image?",
+          "What do the pinkish/reddish knots in F658N tell us about gas in the spiral arms?"
+        ]
+      },
+      "investigate": {
+        "summary": "Evaluate data provenance: FITS calibrated exposures vs. stretched RGB mosaics and WCS limits.",
+        "explanation": "Scientific analysis requires distinguishing archival FITS exposures (linear counts in electrons/s with WCS astrometry) from processed RGB mosaics like opo0501a.jpg. Without embedded WCS headers or photometric zero-points, observers can describe relative morphology, colour associations, and dust geometry, while avoiding unsupported claims about absolute flux, distance, or redshift.",
+        "keyTakeaways": [
+          "Provenance metadata specifies instrument, filters, processing, and limitations.",
+          "Absence of WCS headers means angular scales cannot be read from pixels alone.",
+          "Good observers state what the image supports and where uncertainty begins."
+        ],
+        "guidedPrompts": [
+          "Review the NGC 1300 provenance manifest: which 3 measurements are explicitly unsupported by this JPEG?",
+          "How does knowing the filter bandpass (F658N vs. F814W) refine your interpretation of red features?"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mod-4",
+    "slug": "read-galaxy-image",
+    "order": 4,
+    "title": "Learn to Read a Galaxy Image",
+    "subtitle": "Inspect Hubble ACS/WFC NGC 1300 to identify visible structures and field objects",
+    "status": "mvp_ready",
+    "challengeRelevant": true,
+    "learningObjectives": [
+      "Locate the central bulge, stellar bar, spiral arms, dust lanes, and star-forming knots in NGC 1300.",
+      "Distinguish foreground Milky Way stars and distant background galaxies from structures inside NGC 1300."
+    ],
+    "activityType": "observation_explorer",
+    "mediaAssetIds": ["hst-acs-ngc1300-opo0501a"],
+    "citationIds": ["cit-esa-ngc1300", "cit-nasa-galaxies"],
+    "depths": {
+      "discover": {
+        "summary": "Zoom into Hubble's view of NGC 1300 and spot its bar, swirling arms, dark dust lanes, and distant background galaxies.",
+        "explanation": "Every pixel in NGC 1300 tells a story! In the middle sits a bright golden core with a tiny inner spiral. A straight bar of stars stretches left and right, feeding two sweeping outer arms dotted with bright blue and pink star-forming knots. Look closely around the edges—you'll also see tiny smudges that are faraway background galaxies!",
+        "keyTakeaways": [
+          "NGC 1300 has a bright core, straight bar, and two main spiral arms.",
+          "Dark winding streaks are lanes of cosmic dust blocking starlight.",
+          "Tiny background galaxies and foreground Milky Way stars share the same frame."
+        ],
+        "guidedPrompts": [
+          "Zoom into the central core—can you see the tiny spiral pattern inside the bulge?",
+          "Spot one foreground star (with 4-point spikes) and one tiny background galaxy."
+        ]
+      },
+      "understand": {
+        "summary": "Map visible structures in NGC 1300 to physical regions and foreground/background projection.",
+        "explanation": "Reading a deep Hubble image requires separating three depth layers in one 2D picture: (1) foreground stars inside our own Milky Way (sharp point sources with diffraction spikes), (2) NGC 1300 itself (bar, dust lanes, blue OB star-forming knots, pinkish H-alpha nebulae), and (3) distant background galaxies shining through the outskirts.",
+        "keyTakeaways": [
+          "A 2D image flattens foreground stars, NGC 1300, and background galaxies together.",
+          "Blue knots indicate young, hot stars; pink/red knots trace ionised hydrogen gas.",
+          "Dark dust lanes absorb background starlight along the bar and inner arms."
+        ],
+        "guidedPrompts": [
+          "How can you tell a distant background galaxy apart from a star cluster inside NGC 1300?",
+          "Where are the dark dust lanes most prominent relative to the stellar bar?"
+        ]
+      },
+      "investigate": {
+        "summary": "Conduct structured visual inspection of NGC 1300 while respecting resolution and projection limits.",
+        "explanation": "Across NGC 1300's 5.54 x 3.16 arcminute field of view, HST ACS/WFC resolves individual H II regions, dust filaments, and a 3,300-light-year-scale nuclear grand-design spiral inside the bulge. Yet visual inspection alone cannot confirm physical association for faint peripheral smudges without spectroscopic redshifts, nor measure dust optical depth from stretched RGB values.",
+        "keyTakeaways": [
+          "Resolving nuclear spiral structure demonstrates ACS/WFC angular resolution.",
+          "Peripheral extended objects are candidate background galaxies, not proven satellites.",
+          "Evidence logs should record exact visual location, colour/texture, and alternative explanations."
+        ],
+        "guidedPrompts": [
+          "Document three distinct structural regions in NGC 1300 using only directly observable descriptions.",
+          "Why must peripheral smudges be treated cautiously without redshift measurements?"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mod-5",
+    "slug": "observation-vs-interpretation",
+    "order": 5,
+    "title": "Observation versus Interpretation",
+    "subtitle": "Separate visible evidence from explanations, assumptions, and scientific uncertainty",
+    "status": "mvp_ready",
+    "challengeRelevant": true,
+    "learningObjectives": [
+      "Separate directly observable visual evidence from physical interpretations.",
+      "Recognise when an image does not provide enough evidence to support a claim."
+    ],
+    "activityType": "evidence_separator",
+    "mediaAssetIds": ["hst-acs-ngc1300-opo0501a"],
+    "citationIds": ["cit-esa-ngc1300", "cit-stsci-filters"],
+    "depths": {
+      "discover": {
+        "summary": "Practise telling apart what you can actually see in an image from what you think is happening.",
+        "explanation": "In science, an observation is something you can directly see or measure—like 'there is a dark lane curving along the bar.' An interpretation is your explanation for why—like 'that dark lane is dust blocking the light behind it.' Both are important, and keeping them separate helps us stay honest when we aren't sure yet!",
+        "keyTakeaways": [
+          "Observations describe what is directly visible in the image.",
+          "Interpretations explain the physical cause behind what we see.",
+          "Saying 'the image alone cannot tell us' is good scientific practice."
+        ],
+        "guidedPrompts": [
+          "Test this statement: 'NGC 1300 has two main spiral arms.' Is that an observation or an interpretation?",
+          "What about: 'NGC 1300 is moving away from us at high speed'—can you see that in the photo alone?"
+        ]
+      },
+      "understand": {
+        "summary": "Build evidence-backed claims for Cosmic Galaxy Challenge Mission 001 without overclaiming.",
+        "explanation": "Strong scientific reasoning links each interpretation to specific visual evidence while acknowledging limits. For example, pinkish knots in F658N-enhanced RGB imagery are consistent with ionised hydrogen (H-alpha) in star-forming regions, whereas claims about NGC 1300's exact stellar mass, dark-matter halo, or redshift require spectroscopy and external models not present in the image.",
+        "keyTakeaways": [
+          "Pair every physical interpretation with its supporting visual feature.",
+          "Multiple interpretations can be plausible when data are ambiguous.",
+          "Unsupported claims (mass, redshift, exact SFR) must be flagged as outside the image's evidence."
+        ],
+        "guidedPrompts": [
+          "Write one observation-only sentence and one evidence-linked interpretation about NGC 1300's blue knots.",
+          "Why is knowing what an image CANNOT prove just as valuable as knowing what it shows?"
+        ]
+      },
+      "investigate": {
+        "summary": "Apply formal epistemic discipline: evidence chains, instrumental caveats, and falsifiable uncertainty.",
+        "explanation": "Scientific discovery depends on explicit provenance and epistemic boundaries. In NGC 1300 (opo0501a), visual evidence supports morphological classification (barred spiral), qualitative colour gradients, and dust attenuation. Quantitative parameters (rotation curves, metallicity, redshift, star-formation rate in solar masses/yr) require calibrated spectra, multi-wavelength SEDs, and physical models—never extrapolated from stretched JPEG pixels.",
+        "keyTakeaways": [
+          "Epistemic rigour separates pixel-level observation, physical inference, and unmeasured parameters.",
+          "Instrumental artefacts (diffraction spikes) must be ruled out before astrophysical interpretation.",
+          "You are now ready to approach Cosmic Galaxy Challenge Mission 001 with authentic evidence discipline."
+        ],
+        "guidedPrompts": [
+          "Audit a sample claim about NGC 1300: identify what is observed, what is inferred, and what requires external data.",
+          "How would you design a follow-up observation (e.g., spectroscopy) to test one of your interpretations?"
+        ]
+      }
+    }
+  },
+  {
+    "id": "mod-6",
+    "slug": "cosmic-neighbourhood",
+    "order": 6,
+    "title": "Our Cosmic Neighbourhood",
+    "subtitle": "Staged post-MVP module connecting local galaxies, groups, and large-scale cosmic structure",
+    "status": "staged",
+    "challengeRelevant": false,
+    "learningObjectives": [
+      "Place individual galaxies like the Milky Way and NGC 1300 into cosmic groups and clusters.",
+      "Preview how multi-galaxy surveys reveal large-scale cosmic structure (post-MVP expansion)."
+    ],
+    "activityType": "staged_preview",
+    "mediaAssetIds": ["hst-acs-ngc1300-opo0501a"],
+    "citationIds": ["cit-nasa-galaxies"],
+    "depths": {
+      "discover": {
+        "summary": "Coming after the Challenge MVP: zoom out from single galaxies to galaxy groups and cosmic neighbourhoods.",
+        "explanation": "Galaxies rarely live completely alone! Our Milky Way belongs to the Local Group alongside Andromeda and dozens of smaller galaxies. In this upcoming module, we will explore how galaxies interact in groups and clusters.",
+        "keyTakeaways": [
+          "Galaxies form groups, clusters, and filaments across the universe.",
+          "This module is staged for Phase 2 expansion after the Challenge-ready MVP."
+        ],
+        "guidedPrompts": [
+          "Revisit Modules 1–5 anytime, or share what you'd most like to explore in Our Cosmic Neighbourhood."
+        ]
+      },
+      "understand": {
+        "summary": "Staged Phase 2 preview: gravitational interactions, galaxy groups, and environmental effects.",
+        "explanation": "Galaxy morphology and star-formation history are shaped by environment—from isolated field galaxies to dense clusters. Module 6 will expand the Academy journey without changing the core Challenge MVP.",
+        "keyTakeaways": [
+          "Environment influences galaxy evolution.",
+          "Staged cleanly so Challenge learners can complete Modules 1–5 independently."
+        ],
+        "guidedPrompts": [
+          "How might nearby galaxies affect a spiral galaxy's arms over cosmic time?"
+        ]
+      },
+      "investigate": {
+        "summary": "Staged Phase 2 preview: connecting observational surveys to broader astrophysical inquiry.",
+        "explanation": "Future Phase 2 releases will expand multi-galaxy comparisons and optional research-community pathways while preserving strict provenance and non-coupled architecture.",
+        "keyTakeaways": [
+          "Phase 2 builds incrementally on the same schema and MCP UI architecture."
+        ],
+        "guidedPrompts": [
+          "Explore the Hubble NGC 1300 background field to preview how deep images capture distant cosmic neighbourhoods."
+        ]
+      }
+    }
+  }
+]
