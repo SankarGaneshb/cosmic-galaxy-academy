@@ -12,7 +12,7 @@ export default function JourneyPage() {
         {modules.map((mod) => (
           <section key={mod.id} className="cga-card">
             <span className="cga-badge">
-              Module {mod.order} • {mod.status === "mvp_ready" ? "MVP Ready" : "Staged"}
+              Module {mod.order} • {mod.status === "mvp_ready" ? "Ready to Explore" : "Extended Exploration"}
             </span>
             <h2 style={{ margin: "0.45rem 0 0.3rem" }}>{mod.title}</h2>
             <p style={{ color: "var(--cga-text-muted)" }}>{mod.subtitle}</p>
@@ -26,7 +26,7 @@ export default function JourneyPage() {
                 Explore Module
               </Link>
               <Link href={`/checks/${mod.slug}`} className="cga-btn" style={{ textDecoration: "none" }}>
-                Formative Checks
+                Practice Questions
               </Link>
             </div>
           </section>

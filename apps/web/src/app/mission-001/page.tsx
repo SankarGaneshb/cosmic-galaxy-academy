@@ -6,7 +6,7 @@ export default function Mission001BridgePage() {
 
   return (
     <main className="cga-card">
-      <span className="cga-badge">Optional Challenge Learning Bridge • {bridge.missionId}</span>
+      <span className="cga-badge">Optional Challenge Connection • Mission 001</span>
       <h1 style={{ margin: "0.5rem 0" }}>{bridge.title}</h1>
       <p style={{ color: "var(--cga-text-muted)", lineHeight: 1.6 }}>{bridge.boundaryNote}</p>
 

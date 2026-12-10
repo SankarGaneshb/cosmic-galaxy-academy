@@ -9,7 +9,7 @@ export interface ObservationExplorerProps {
 }
 
 const REGIONS = [
-  { id: "full", label: "Full Galaxy View", zoom: 1, panX: 0, panY: 0, note: "Overall barred spiral morphology (5.54 x 3.16 arcmin FOV)." },
+  { id: "full", label: "Full Galaxy View", zoom: 1, panX: 0, panY: 0, note: "Overall barred spiral shape across a 5.54 × 3.16 arcminute patch of sky." },
   { id: "core", label: "Central Bulge & Bar", zoom: 2.2, panX: 0, panY: 0, note: "Bright golden core with inner grand-design spiral and straight stellar bar." },
   { id: "arm", label: "Spiral Arm & Dust", zoom: 2.4, panX: -18, panY: -12, note: "Dark dust lanes, blue young star-forming knots, and pinkish H-alpha regions." }
 ];
@@ -101,7 +101,7 @@ export function ObservationExplorer({ provenance, imageSrc }: ObservationExplore
           <p><strong>Filters:</strong> {provenance.filters.join(" | ")}</p>
           <p><strong>Processing:</strong> {provenance.processingNotes}</p>
           <p><strong>Known Artefacts:</strong> {provenance.knownArtefacts.join(" • ")}</p>
-          <p><strong>Unsupported Inferences (Cannot measure from this JPEG):</strong> {provenance.unsupportedInferences.join(" • ")}</p>
+          <p><strong>What this image alone cannot tell us:</strong> {provenance.unsupportedInferences.join(" • ")}</p>
         </div>
       )}
     </section>

@@ -67,7 +67,9 @@ export function ModuleClientView({
       <section className="cga-card">
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem" }}>
           <div>
-            <span className="cga-badge">Module {mod.order} • {mod.status === "mvp_ready" ? "Challenge MVP" : "Staged"}</span>
+            <span className="cga-badge">
+              Module {mod.order} • {mod.status === "mvp_ready" ? "Ready to Explore" : "Extended Exploration"}
+            </span>
             <h1 style={{ margin: "0.4rem 0 0.2rem" }}>{mod.title}</h1>
             <p style={{ margin: 0, color: "var(--cga-text-muted)" }}>{mod.subtitle}</p>
           </div>
@@ -77,7 +79,7 @@ export function ModuleClientView({
         <p style={{ marginTop: "1rem", fontSize: "1.05rem" }}>{depthContent.summary}</p>
         <p style={{ lineHeight: 1.65, color: "var(--cga-text-muted)" }}>{depthContent.explanation}</p>
 
-        <h3>Key Takeaways ({depth})</h3>
+        <h3>Key Takeaways ({depth.charAt(0).toUpperCase() + depth.slice(1)})</h3>
         <ul>
           {depthContent.keyTakeaways.map((t, i) => <li key={i}>{t}</li>)}
         </ul>
@@ -127,7 +129,7 @@ export function ModuleClientView({
       />
 
       <section className="cga-card">
-        <span className="cga-badge">Optional Adaptive Suggestion</span>
+        <span className="cga-badge">Suggested Next Step</span>
         <p style={{ margin: "0.5rem 0" }}>
           <strong>Next up:</strong> {recommendation.recommendedTitle} — {recommendation.rationale}
         </p>

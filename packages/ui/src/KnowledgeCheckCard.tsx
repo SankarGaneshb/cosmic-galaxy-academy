@@ -25,7 +25,7 @@ export function KnowledgeCheckCard({ check, onEvaluated }: KnowledgeCheckCardPro
 
   return (
     <section className="cga-card" aria-label="Formative Knowledge Check">
-      <span className="cga-badge">Low-Pressure Learning Check (Unscored)</span>
+      <span className="cga-badge">Quick Check • No Grades or Scores</span>
       <h3 style={{ margin: "0.5rem 0" }}>{check.question}</h3>
 
       <form onSubmit={handleSubmit}>

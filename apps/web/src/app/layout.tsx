@@ -5,7 +5,7 @@ import "@academy/ui/tokens.css";
 export const metadata: Metadata = {
   title: "Perandam – Cosmic Galaxy Academy Ψ",
   description:
-    "An AI-first, MCP UI-centric & standalone interactive adaptive astronomy learning platform."
+    "An interactive, self-paced astronomy learning studio where you explore real Hubble galaxy observations."
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

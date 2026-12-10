@@ -165,7 +165,7 @@
           "Good observers state what the image supports and where uncertainty begins."
         ],
         "guidedPrompts": [
-          "Review the NGC 1300 provenance manifest: which 3 measurements are explicitly unsupported by this JPEG?",
+          "Review the NGC 1300 observation details: which three measurements cannot be read from this colour image alone?",
           "How does knowing the filter bandpass (F658N vs. F814W) refine your interpretation of red features?"
         ]
       }
@@ -334,7 +334,7 @@
         "keyTakeaways": [
           "2D imaging projects galaxies at vastly different distances onto one plane.",
           "Spectroscopy and distance indicators are required to map 3D cosmic neighbourhoods.",
-          "Phase 2 builds on the same provenance and evidence-separation principles as Modules 1–5."
+          "Exploring cosmic scales builds on the same data provenance and evidence-separation principles as Modules 1–5."
         ],
         "guidedPrompts": [
           "What observational evidence would you need to test whether a small galaxy near NGC 1300 is a true companion or a background galaxy?"

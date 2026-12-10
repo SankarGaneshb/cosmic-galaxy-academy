@@ -53,6 +53,9 @@ export function DiscoveryJournalPanel({
     }
   }
 
+  const depthLabel = depth.charAt(0).toUpperCase() + depth.slice(1);
+  const titleBySlug = new Map(moduleOptions.map((m) => [m.slug, m.title]));
+
   return (
     <section className="cga-card" aria-label="Private Discovery Journal">
       <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexWrap: "wrap" }}>
@@ -60,7 +63,7 @@ export function DiscoveryJournalPanel({
         <span className="cga-badge">Local-First &amp; Private</span>
       </div>
       <p style={{ color: "var(--cga-text-muted)", fontSize: "0.9rem", margin: "0.4rem 0 1rem" }}>
-        Entries stay in your browser&apos;s local storage and are never shared publicly or sent to an AI provider unless you explicitly click &ldquo;Opt-in AI Reflection&rdquo; on a specific note.
+        Entries stay in your browser&apos;s local storage and are never shared publicly or sent to an AI provider unless you choose &ldquo;Reflect with AI&rdquo; on a specific note.
       </p>
 
       <form onSubmit={handleSave} style={{ display: "grid", gap: "0.65rem", marginBottom: "1.25rem" }}>
@@ -151,7 +154,7 @@ export function DiscoveryJournalPanel({
               >
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
                   <strong>{entry.title}</strong>
-                  <span className="cga-badge">{entry.moduleSlug}</span>
+                  <span className="cga-badge">{titleBySlug.get(entry.moduleSlug) ?? entry.moduleSlug}</span>
                 </div>
                 <p style={{ margin: "0.45rem 0", whiteSpace: "pre-wrap", color: "var(--cga-text-muted)" }}>{entry.notes}</p>
                 <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap", marginTop: "0.5rem" }}>
@@ -178,7 +181,7 @@ export function DiscoveryJournalPanel({
                       onClick={() => handleReflect(entry)}
                       title="Opt-in: sends only this entry's text for grounded reflection"
                     >
-                      {reflectingId === entry.id ? "Reflecting..." : `Opt-in AI Reflection (${depth})`}
+                      {reflectingId === entry.id ? "Reflecting..." : `Reflect with AI (${depthLabel})`}
                     </button>
                   )}
                 </div>

@@ -46,7 +46,7 @@ function JourneyMcpApp() {
     <main style={{ padding: "1rem", background: "var(--cga-bg)", minHeight: "100vh", color: "var(--cga-text)", display: "grid", gap: "1rem" }}>
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem" }}>
         <div>
-          <span className="cga-badge">{hostConnected ? "MCP Host Connected" : "Standalone Preview Mode"}</span>
+          <span className="cga-badge">{hostConnected ? "Connected to Learning Assistant" : "Offline Preview"}</span>
           <h1 style={{ margin: "0.35rem 0 0", fontSize: "1.35rem" }}>Perandam – Cosmic Galaxy Academy Ψ</h1>
         </div>
         <DepthSwitcher depth={depth} onChange={setDepth} />
@@ -83,10 +83,10 @@ function JourneyMcpApp() {
             }
           }
           return {
-            answer: "In offline preview mode, connect an Academy MCP server or use the standalone web app to query the grounded companion.",
+            answer: "To ask questions here, connect this view to your AI assistant or open the Cosmic Galaxy Academy website.",
             visibleEvidence: [],
             interpretations: [],
-            uncertaintyNotes: ["MCP host tool bridge unavailable in standalone preview."],
+            uncertaintyNotes: ["Live AI helper is not connected in this preview."],
             citations: [],
             suggestedActions: [],
             providerUsed: "deterministic",

@@ -48,14 +48,14 @@ function isCheckEvaluation(data: unknown): data is CheckEvaluationView {
 }
 
 function KnowledgeCheckMcpApp() {
-  const { app, hostConnected, toolData } = useAcademyMcpApp("Formative Knowledge Check");
+  const { app, hostConnected, toolData } = useAcademyMcpApp("Quick Evidence Check");
 
   if (isCheckEvaluation(toolData)) {
     return (
       <main style={{ padding: "1rem", background: "var(--cga-bg)", minHeight: "100vh", color: "var(--cga-text)" }}>
-        <section className="cga-card" aria-label="Formative Check Feedback">
+        <section className="cga-card" aria-label="Evidence Check Feedback">
           <span className="cga-badge">{toolData.isEvidenceSupported ? "Evidence Supported" : "Revisit Evidence"}</span>
-          <h2 style={{ margin: "0.5rem 0" }}>Formative Check Feedback</h2>
+          <h2 style={{ margin: "0.5rem 0" }}>Evidence Check Feedback</h2>
           <p style={{ lineHeight: 1.6 }}>{toolData.feedback}</p>
           <p style={{ color: "var(--cga-accent-strong)", fontSize: "0.9rem" }}>
             <strong>Hint:</strong> {toolData.hint}

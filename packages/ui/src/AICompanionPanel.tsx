@@ -38,17 +38,18 @@ export function AICompanionPanel({
     }
   }
 
+  const depthLabel = depth.charAt(0).toUpperCase() + depth.slice(1);
   return (
     <section className="cga-card" aria-label="Grounded AI Learning Companion">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
-        <h3 style={{ margin: 0 }}>AI Learning Companion ({depth})</h3>
+        <h3 style={{ margin: 0 }}>AI Learning Companion ({depthLabel})</h3>
         <label style={{ fontSize: "0.84rem", color: "var(--cga-text-muted)", display: "flex", alignItems: "center", gap: "0.4rem" }}>
           <input
             type="checkbox"
             checked={aiConsentGranted}
             onChange={(e) => onConsentChange(e.target.checked)}
           />
-          Allow external AI provider (unchecked = local deterministic mode)
+          Use external AI helper (leave unchecked for built-in grounded answers)
         </label>
       </div>
 
@@ -58,7 +59,7 @@ export function AICompanionPanel({
           className="cga-input"
           value={question}
           onChange={(e) => setQuestion(e.target.value)}
-          placeholder={`Ask a question about ${moduleSlug.replace(/-/g, " ")}...`}
+          placeholder="Ask a question about this astronomy topic..."
           aria-label="Ask the AI learning companion"
           style={{
             flex: 1,
@@ -78,7 +79,10 @@ export function AICompanionPanel({
         <div style={{ marginTop: "1rem", fontSize: "0.92rem" }}>
           <p style={{ marginBottom: "0.5rem" }}>{response.answer}</p>
           <p style={{ fontSize: "0.8rem", color: "var(--cga-text-muted)" }}>
-            Mode: {response.providerUsed} {response.fallbackUsed ? "(grounded fallback)" : ""}
+            Answer source:{" "}
+            {response.providerUsed === "deterministic"
+              ? "Built-in Academy Guide"
+              : "AI Learning Helper (grounded in Hubble & NASA sources)"}
           </p>
 
           {response.visibleEvidence.length > 0 && (

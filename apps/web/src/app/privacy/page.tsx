@@ -31,12 +31,12 @@ export default function PrivacyPage() {
           checked={snapshot.preferences.aiExternalConsent}
           onChange={(e) => setAiConsent(e.target.checked)}
         />
-        Allow sending my current question &amp; module context to a configured external AI provider (unchecked = local deterministic mode only).
+        Allow sending my current question and lesson topic to an external AI helper (leave unchecked to use built-in, offline-safe astronomy answers only).
       </label>
 
       <div style={{ display: "flex", gap: "0.75rem", flexWrap: "wrap", marginTop: "1rem" }}>
         <button type="button" className="cga-btn" onClick={handleExport}>
-          Export Local Progress (JSON)
+          Save a Copy of My Progress (.json)
         </button>
         <button type="button" className="cga-btn" onClick={resetProgress}>
           Reset Local Progress
@@ -67,9 +67,14 @@ export default function PrivacyPage() {
         </div>
       </section>
 
-      <pre style={{ marginTop: "1.25rem", padding: "1rem", borderRadius: "8px", background: "var(--cga-bg)", overflowX: "auto", fontSize: "0.82rem" }}>
-        {JSON.stringify(snapshot, null, 2)}
-      </pre>
+      <details style={{ marginTop: "1.25rem" }}>
+        <summary style={{ cursor: "pointer", color: "var(--cga-text-muted)", fontSize: "0.88rem" }}>
+          Inspect saved browser data (technical view)
+        </summary>
+        <pre style={{ marginTop: "0.6rem", padding: "1rem", borderRadius: "8px", background: "var(--cga-bg)", overflowX: "auto", fontSize: "0.82rem" }}>
+          {JSON.stringify(snapshot, null, 2)}
+        </pre>
+      </details>
     </main>
   );
 }

@@ -41,7 +41,7 @@ export function CosmicNeighbourhoodExplorer() {
     <section className="cga-card" aria-label="Cosmic Neighbourhood Scale Explorer">
       <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexWrap: "wrap" }}>
         <h2 style={{ margin: 0 }}>Cosmic Neighbourhood Scale Explorer</h2>
-        <span className="cga-badge">Phase 2 Interactive</span>
+        <span className="cga-badge">Interactive Scale Explorer</span>
       </div>
       <p style={{ color: "var(--cga-text-muted)", fontSize: "0.92rem", margin: "0.4rem 0 0.85rem" }}>
         Step outward from the Milky Way to NGC 1300 and the large-scale cosmic web.
