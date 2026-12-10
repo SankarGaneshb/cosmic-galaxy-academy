@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 export interface StudioStar {
   id: string;
@@ -35,10 +35,23 @@ export function GalaxyDrawingStudio({
   const [mode, setMode] = useState<"guided" | "free">("guided");
   const [history, setHistory] = useState<StudioState[]>([INITIAL_STATE]);
   const [replayStep, setReplayStep] = useState<number | null>(null);
+  const replayTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
+  function clearReplayTimer() {
+    if (replayTimerRef.current !== null) {
+      clearInterval(replayTimerRef.current);
+      replayTimerRef.current = null;
+    }
+  }
+
+  useEffect(() => {
+    return () => clearReplayTimer();
+  }, []);
 
   const current = replayStep !== null ? (history[replayStep] ?? INITIAL_STATE) : (history[history.length - 1] ?? INITIAL_STATE);
 
   function pushState(next: StudioState) {
+    clearReplayTimer();
     setReplayStep(null);
     setHistory((prev) => [...prev, next]);
     onStateSummaryChange?.(
@@ -62,6 +75,7 @@ export function GalaxyDrawingStudio({
   }
 
   function handleUndo() {
+    clearReplayTimer();
     if (history.length > 1) {
       setReplayStep(null);
       setHistory((prev) => prev.slice(0, -1));
@@ -69,19 +83,21 @@ export function GalaxyDrawingStudio({
   }
 
   function handleReset() {
+    clearReplayTimer();
     setReplayStep(null);
     setHistory([INITIAL_STATE]);
     onStateSummaryChange?.("reset");
   }
 
   function handleReplay() {
+    clearReplayTimer();
     if (history.length <= 1) return;
     let idx = 0;
     setReplayStep(0);
-    const timer = setInterval(() => {
+    replayTimerRef.current = setInterval(() => {
       idx += 1;
       if (idx >= history.length) {
-        clearInterval(timer);
+        clearReplayTimer();
         setReplayStep(null);
       } else {
         setReplayStep(idx);

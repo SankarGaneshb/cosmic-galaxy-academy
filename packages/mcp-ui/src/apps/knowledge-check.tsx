@@ -1,9 +1,19 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import type { KnowledgeCheck } from "@academy/contracts";
+import type { GroundedCitationRef, KnowledgeCheck } from "@academy/contracts";
 import { KnowledgeCheckCard } from "@academy/ui";
 import "@academy/ui/tokens.css";
 import { useAcademyMcpApp } from "./useAcademyMcpApp.js";
+
+interface CheckEvaluationView {
+  checkId: string;
+  isEvidenceSupported: boolean;
+  feedback: string;
+  hint: string;
+  uncertaintyAcknowledged: boolean;
+  citations: GroundedCitationRef[];
+  scoringNote: string;
+}
 
 const DEFAULT_CHECK: KnowledgeCheck = {
   id: "chk-morphology-1",
@@ -29,13 +39,51 @@ const DEFAULT_CHECK: KnowledgeCheck = {
   ]
 };
 
+function isKnowledgeCheck(data: unknown): data is KnowledgeCheck {
+  return Boolean(data && typeof data === "object" && "options" in data && Array.isArray((data as KnowledgeCheck).options));
+}
+
+function isCheckEvaluation(data: unknown): data is CheckEvaluationView {
+  return Boolean(data && typeof data === "object" && "isEvidenceSupported" in data && "feedback" in data);
+}
+
 function KnowledgeCheckMcpApp() {
-  const { toolData } = useAcademyMcpApp("Formative Knowledge Check");
-  const check = (toolData as KnowledgeCheck | null) ?? DEFAULT_CHECK;
+  const { app, hostConnected, toolData } = useAcademyMcpApp("Formative Knowledge Check");
+
+  if (isCheckEvaluation(toolData)) {
+    return (
+      <main style={{ padding: "1rem", background: "var(--cga-bg)", minHeight: "100vh", color: "var(--cga-text)" }}>
+        <section className="cga-card" aria-label="Formative Check Feedback">
+          <span className="cga-badge">{toolData.isEvidenceSupported ? "Evidence Supported" : "Revisit Evidence"}</span>
+          <h2 style={{ margin: "0.5rem 0" }}>Formative Check Feedback</h2>
+          <p style={{ lineHeight: 1.6 }}>{toolData.feedback}</p>
+          <p style={{ color: "var(--cga-accent-strong)", fontSize: "0.9rem" }}>
+            <strong>Hint:</strong> {toolData.hint}
+          </p>
+          <p style={{ color: "var(--cga-text-muted)", fontSize: "0.84rem" }}>{toolData.scoringNote}</p>
+        </section>
+      </main>
+    );
+  }
+
+  const check = isKnowledgeCheck(toolData) ? toolData : DEFAULT_CHECK;
 
   return (
     <main style={{ padding: "1rem", background: "var(--cga-bg)", minHeight: "100vh" }}>
-      <KnowledgeCheckCard check={check} />
+      <KnowledgeCheckCard
+        check={check}
+        onEvaluated={(checkId) => {
+          if (app && hostConnected) {
+            const firstOpt = check.options[0]?.id;
+            if (firstOpt) {
+              void app.callServerTool({
+                name: "academy_submit_check",
+                arguments: { checkId, selectedOptionId: firstOpt, confirmIntent: true }
+              });
+            }
+          }
+        }}
+      />
     </main>
   );
 }

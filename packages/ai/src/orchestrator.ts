@@ -18,6 +18,7 @@ import {
   OpenAICompatibleProvider
 } from "./providers/http-adapters.js";
 import {
+  containsSecretLikeOutput,
   detectPromptInjection,
   isUnsupportedImageMeasurementQuery,
   sanitizeLearnerInput
@@ -47,8 +48,11 @@ export async function askGroundedCompanion(
 ): Promise<GroundedAIResponse> {
   const request = AIRequestContextSchema.parse(rawRequest);
   const sanitizedQuestion = sanitizeLearnerInput(request.question);
+  const sanitizedSummary = request.activityStateSummary
+    ? sanitizeLearnerInput(request.activityStateSummary, 500)
+    : "";
 
-  const injection = detectPromptInjection(sanitizedQuestion);
+  const injection = detectPromptInjection(`${sanitizedQuestion} ${sanitizedSummary}`);
   if (injection.flagged) {
     return GroundedAIResponseSchema.parse({
       answer:
@@ -125,6 +129,25 @@ export async function askGroundedCompanion(
       clearTimeout(timer);
     }
   } catch {
+    usedFallback = true;
+    usedProviderName = "deterministic";
+    rawOutput = await fallbackProvider.generateGroundedAnswer({
+      sanitizedQuestion,
+      moduleSlug: request.moduleSlug,
+      depth: request.depth,
+      retrievedChunks,
+      provenanceSummary
+    });
+  }
+
+  const combinedOutputText = [
+    rawOutput.answer,
+    ...rawOutput.visibleEvidence,
+    ...rawOutput.interpretations,
+    ...rawOutput.uncertaintyNotes
+  ].join(" ");
+
+  if (containsSecretLikeOutput(combinedOutputText)) {
     usedFallback = true;
     usedProviderName = "deterministic";
     rawOutput = await fallbackProvider.generateGroundedAnswer({

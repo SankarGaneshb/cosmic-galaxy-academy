@@ -157,6 +157,9 @@ importers:
       '@academy/mcp-ui':
         specifier: workspace:*
         version: link:../mcp-ui
+      '@modelcontextprotocol/sdk':
+        specifier: ^1.12.0
+        version: 1.32.2(zod@3.25.76)
     devDependencies:
       typescript:
         specifier: ^5.7.2

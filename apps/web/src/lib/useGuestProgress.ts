@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { ExplanationDepth, LocalProgressSnapshot } from "@academy/contracts";
 import {
   addJournalEntry,
@@ -19,33 +19,56 @@ export function useGuestProgress() {
   const [snapshot, setSnapshot] = useState<LocalProgressSnapshot>(createDefaultProgressSnapshot);
 
   useEffect(() => {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      setSnapshot(parseProgressSnapshot(raw));
+    try {
+      const raw = window.localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        setSnapshot(parseProgressSnapshot(raw));
+      }
+    } catch {
+      // Ignore restricted storage environments
     }
   }, []);
 
-  function update(next: LocalProgressSnapshot) {
-    setSnapshot(next);
-    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
-  }
+  const update = useCallback(
+    (updater: (prev: LocalProgressSnapshot) => LocalProgressSnapshot) => {
+      setSnapshot((prev) => {
+        const next = updater(prev);
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+        } catch {
+          // Ignore storage quota or private-mode errors
+        }
+        return next;
+      });
+    },
+    []
+  );
 
   return {
     snapshot,
-    setDepth: (depth: ExplanationDepth) => update(setLearnerDepth(snapshot, depth)),
-    setAiConsent: (granted: boolean) =>
-      update({
-        ...snapshot,
-        preferences: { ...snapshot.preferences, aiExternalConsent: granted },
-        updatedAt: new Date().toISOString()
-      }),
-    visitModule: (slug: string) => update(markModuleVisited(snapshot, slug)),
-    completeCheck: (checkId: string) => update(markCheckCompleted(snapshot, checkId)),
-    addJournal: (entry: { moduleSlug: string; title: string; notes: string }) =>
-      update(addJournalEntry(snapshot, entry)),
-    editJournal: (id: string, patch: { title: string; notes: string }) =>
-      update(updateJournalEntry(snapshot, id, patch)),
-    removeJournal: (id: string) => update(deleteJournalEntry(snapshot, id)),
-    resetProgress: () => update(createDefaultProgressSnapshot())
+    setDepth: useCallback((depth: ExplanationDepth) => update((prev) => setLearnerDepth(prev, depth)), [update]),
+    setAiConsent: useCallback(
+      (granted: boolean) =>
+        update((prev) => ({
+          ...prev,
+          preferences: { ...prev.preferences, aiExternalConsent: granted },
+          updatedAt: new Date().toISOString()
+        })),
+      [update]
+    ),
+    visitModule: useCallback((slug: string) => update((prev) => markModuleVisited(prev, slug)), [update]),
+    completeCheck: useCallback((checkId: string) => update((prev) => markCheckCompleted(prev, checkId)), [update]),
+    addJournal: useCallback(
+      (entry: { moduleSlug: string; title: string; notes: string }) =>
+        update((prev) => addJournalEntry(prev, entry)),
+      [update]
+    ),
+    editJournal: useCallback(
+      (id: string, patch: { title: string; notes: string }) =>
+        update((prev) => updateJournalEntry(prev, id, patch)),
+      [update]
+    ),
+    removeJournal: useCallback((id: string) => update((prev) => deleteJournalEntry(prev, id)), [update]),
+    resetProgress: useCallback(() => update(() => createDefaultProgressSnapshot()), [update])
   };
 }
