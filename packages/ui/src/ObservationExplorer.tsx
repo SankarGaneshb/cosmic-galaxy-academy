@@ -25,10 +25,12 @@ export function ObservationExplorer({ provenance, imageSrc }: ObservationExplore
     <section className="cga-card" aria-label="Authentic Galaxy Observation Explorer">
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem" }}>
         <div>
-          <span className="cga-badge">Authentic Observation — {provenance.observatory}</span>
-          <h2 style={{ margin: "0.4rem 0 0.2rem" }}>{provenance.title}</h2>
-          <p style={{ margin: 0, color: "var(--cga-text-muted)", fontSize: "0.88rem" }}>
-            Credit: {provenance.requiredCredit} ({provenance.licence})
+          <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexWrap: "wrap" }}>
+            <h2 style={{ margin: 0 }}>{provenance.title}</h2>
+            <span className="cga-badge">Authentic Observation</span>
+          </div>
+          <p style={{ margin: "0.25rem 0 0", color: "var(--cga-text-muted)", fontSize: "0.88rem" }}>
+            Credit: {provenance.requiredCredit}
           </p>
         </div>
         <button
@@ -71,7 +73,7 @@ export function ObservationExplorer({ provenance, imageSrc }: ObservationExplore
           borderRadius: "10px",
           border: "1px solid var(--cga-border)",
           background: "#02040a",
-          maxHeight: "380px",
+          height: "clamp(360px, 62vh, 720px)",
           display: "flex",
           justifyContent: "center",
           alignItems: "center"

@@ -184,7 +184,7 @@ export function GalaxyDrawingStudio({
         onClick={handleCanvasClick}
         style={{
           width: "100%",
-          maxHeight: "300px",
+          maxHeight: "480px",
           background: "radial-gradient(circle at center, #111b38 0%, #050814 100%)",
           borderRadius: "10px",
           border: "1px solid var(--cga-border)",

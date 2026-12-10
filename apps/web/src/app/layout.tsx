@@ -11,7 +11,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body style={{ margin: 0, background: "var(--cga-bg)", color: "var(--cga-text)", fontFamily: "var(--cga-font-sans)" }}>
+      <body
+        suppressHydrationWarning
+        style={{ margin: 0, background: "var(--cga-bg)", color: "var(--cga-text)", fontFamily: "var(--cga-font-sans)" }}
+      >
         <header
           style={{
             borderBottom: "1px solid var(--cga-border)",
@@ -33,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/privacy" style={{ color: "var(--cga-text-muted)", textDecoration: "none" }}>Privacy &amp; Guest Controls</Link>
           </nav>
         </header>
-        <div style={{ maxWidth: "1080px", margin: "0 auto", padding: "1.5rem" }}>{children}</div>
+        <div style={{ maxWidth: "1440px", width: "100%", boxSizing: "border-box", margin: "0 auto", padding: "1.5rem 2rem" }}>{children}</div>
       </body>
     </html>
   );
