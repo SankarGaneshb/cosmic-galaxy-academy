@@ -33,6 +33,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <Link href="/journey" style={{ color: "var(--cga-accent-strong)", textDecoration: "none" }}>Journey</Link>
             <Link href="/studio" style={{ color: "var(--cga-accent-strong)", textDecoration: "none" }}>Galaxy Studio</Link>
             <Link href="/observe/ngc-1300" style={{ color: "var(--cga-accent-strong)", textDecoration: "none" }}>Observe NGC 1300</Link>
+            <Link href="/journal" style={{ color: "var(--cga-accent-strong)", textDecoration: "none" }}>Journal</Link>
+            <Link href="/mission-001" style={{ color: "var(--cga-accent-strong)", textDecoration: "none" }}>Mission 001</Link>
             <Link href="/privacy" style={{ color: "var(--cga-text-muted)", textDecoration: "none" }}>Privacy &amp; Guest Controls</Link>
           </nav>
         </header>

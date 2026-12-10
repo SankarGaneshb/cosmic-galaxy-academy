@@ -12,6 +12,7 @@ import type {
 import { recommendNextStep } from "@academy/learning-engine";
 import {
   AICompanionPanel,
+  CosmicNeighbourhoodExplorer,
   DepthSwitcher,
   GalaxyDrawingStudio,
   KnowledgeCheckCard,
@@ -102,6 +103,10 @@ export function ModuleClientView({
 
       {(mod.activityType === "observation_explorer" || mod.activityType === "evidence_separator") && ngcProvenance && (
         <ObservationExplorer provenance={ngcProvenance} imageSrc={ngcProvenance.localAssetPath} />
+      )}
+
+      {mod.activityType === "cosmic_neighbourhood" && (
+        <CosmicNeighbourhoodExplorer />
       )}
 
       {checks.map((chk) => (

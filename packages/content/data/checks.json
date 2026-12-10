@@ -85,5 +85,28 @@
         "feedback": "Not supported by this image alone: non-linearly stretched RGB JPEG pixels are not calibrated flux units, so an exact star-formation rate cannot be measured from them."
       }
     ]
+  },
+  {
+    "id": "chk-neighbourhood-1",
+    "moduleSlug": "cosmic-neighbourhood",
+    "kind": "evidence_vs_interpretation",
+    "question": "You spot a small, faint spiral smudge near the edge of the NGC 1300 Hubble image. What is the most scientifically careful conclusion from the image alone?",
+    "hint": "Remember that a 2D sky photo projects foreground, target, and background objects onto one plane.",
+    "allowUncertaintyNote": true,
+    "citationIds": ["cit-esa-ngc1300", "cit-nasa-galaxies"],
+    "options": [
+      {
+        "id": "opt-candidate-bg",
+        "label": "It is likely a distant background galaxy along the same line of sight, though confirming its exact 3D distance requires spectroscopy.",
+        "isEvidenceSupported": true,
+        "feedback": "Supported by evidence! Peripheral extended smudges in deep Hubble fields are typically distant background galaxies, and confirming 3D membership requires redshift or distance measurements."
+      },
+      {
+        "id": "opt-proven-satellite",
+        "label": "It is definitely a small satellite galaxy orbiting right next to NGC 1300.",
+        "isEvidenceSupported": false,
+        "feedback": "Not supported by a 2D image alone: visual proximity on the sky does not prove physical proximity in 3D space."
+      }
+    ]
   }
 ]

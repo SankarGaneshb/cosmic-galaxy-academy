@@ -12,11 +12,22 @@ export const LearnerPreferencesSchema = z.object({
 });
 export type LearnerPreferences = z.infer<typeof LearnerPreferencesSchema>;
 
+export const JournalEntrySchema = z.object({
+  id: z.string().min(1),
+  moduleSlug: z.string().min(1),
+  title: z.string().min(1).max(120),
+  notes: z.string().min(1).max(2000),
+  createdAt: z.string(),
+  updatedAt: z.string()
+});
+export type JournalEntry = z.infer<typeof JournalEntrySchema>;
+
 export const LocalProgressSnapshotSchema = z.object({
   version: z.literal("1.0.0"),
   preferences: LearnerPreferencesSchema,
   visitedModuleSlugs: z.array(z.string()),
   completedCheckIds: z.array(z.string()),
+  journalEntries: z.array(JournalEntrySchema).default([]),
   lastModuleSlug: z.string().optional(),
   updatedAt: z.string()
 });

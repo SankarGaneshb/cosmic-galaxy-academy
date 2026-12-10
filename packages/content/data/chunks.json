@@ -52,5 +52,23 @@
     "text": "The processed NGC 1300 JPEG (opo0501a) uses non-linear stretched RGB intensities and lacks embedded FITS WCS headers. It does not support measuring exact stellar mass, dark-matter halo mass, spectroscopic redshift, exact distance, metallicity, or exact star-formation rate.",
     "tags": ["uncertainty", "limitations", "mass", "redshift", "sfr", "evidence", "interpretation"],
     "citationIds": ["cit-esa-ngc1300", "cit-stsci-filters"]
+  },
+  {
+    "id": "chunk-neighbourhood-1",
+    "moduleSlug": "cosmic-neighbourhood",
+    "depth": "discover",
+    "claimType": "curriculum_concept",
+    "text": "Our Milky Way belongs to the Local Group alongside Andromeda and dozens of smaller galaxies, while galaxies across the universe gather into groups, clusters, and cosmic filaments.",
+    "tags": ["cosmic neighbourhood", "local group", "milky way", "andromeda", "clusters"],
+    "citationIds": ["cit-nasa-galaxies"]
+  },
+  {
+    "id": "chunk-neighbourhood-2",
+    "moduleSlug": "cosmic-neighbourhood",
+    "depth": "investigate",
+    "claimType": "uncertainty_boundary",
+    "text": "A 2D telescope image projects galaxies at different 3D distances onto one plane. Confirming whether a nearby smudge is a bound group member or a distant background galaxy requires spectroscopic redshift or distance indicators.",
+    "tags": ["cosmic neighbourhood", "projection", "redshift", "background galaxies", "group"],
+    "citationIds": ["cit-esa-ngc1300", "cit-nasa-galaxies"]
   }
 ]

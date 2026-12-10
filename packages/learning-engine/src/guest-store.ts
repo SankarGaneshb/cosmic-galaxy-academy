@@ -1,6 +1,7 @@
 import {
   LocalProgressSnapshotSchema,
   type ExplanationDepth,
+  type JournalEntry,
   type LocalProgressSnapshot
 } from "@academy/contracts";
 
@@ -15,6 +16,7 @@ export function createDefaultProgressSnapshot(): LocalProgressSnapshot {
     },
     visitedModuleSlugs: [],
     completedCheckIds: [],
+    journalEntries: [],
     updatedAt: new Date().toISOString()
   };
 }
@@ -66,6 +68,55 @@ export function setLearnerDepth(
       ...snapshot.preferences,
       depth
     },
+    updatedAt: new Date().toISOString()
+  };
+}
+
+/**
+ * Local-first Private Discovery Journal CRUD (#15). Never sent to AI by default.
+ */
+export function addJournalEntry(
+  snapshot: LocalProgressSnapshot,
+  entry: { moduleSlug: string; title: string; notes: string }
+): LocalProgressSnapshot {
+  const now = new Date().toISOString();
+  const nextEntry: JournalEntry = {
+    id: `jrn-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    moduleSlug: entry.moduleSlug,
+    title: entry.title.trim(),
+    notes: entry.notes.trim(),
+    createdAt: now,
+    updatedAt: now
+  };
+  return {
+    ...snapshot,
+    journalEntries: [nextEntry, ...snapshot.journalEntries],
+    updatedAt: now
+  };
+}
+
+export function updateJournalEntry(
+  snapshot: LocalProgressSnapshot,
+  id: string,
+  patch: { title: string; notes: string }
+): LocalProgressSnapshot {
+  const now = new Date().toISOString();
+  return {
+    ...snapshot,
+    journalEntries: snapshot.journalEntries.map((e) =>
+      e.id === id ? { ...e, title: patch.title.trim(), notes: patch.notes.trim(), updatedAt: now } : e
+    ),
+    updatedAt: now
+  };
+}
+
+export function deleteJournalEntry(
+  snapshot: LocalProgressSnapshot,
+  id: string
+): LocalProgressSnapshot {
+  return {
+    ...snapshot,
+    journalEntries: snapshot.journalEntries.filter((e) => e.id !== id),
     updatedAt: new Date().toISOString()
   };
 }

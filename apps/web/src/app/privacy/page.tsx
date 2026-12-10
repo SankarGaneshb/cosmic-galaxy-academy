@@ -1,10 +1,12 @@
 "use client";
 
 import React from "react";
+import { computePrivateMilestones } from "@academy/learning-engine";
 import { useGuestProgress } from "../../lib/useGuestProgress";
 
 export default function PrivacyPage() {
   const { snapshot, setAiConsent, resetProgress } = useGuestProgress();
+  const milestones = computePrivateMilestones(snapshot);
 
   function handleExport() {
     const blob = new Blob([JSON.stringify(snapshot, null, 2)], { type: "application/json" });
@@ -40,6 +42,30 @@ export default function PrivacyPage() {
           Reset Local Progress
         </button>
       </div>
+
+      <section style={{ marginTop: "1.5rem" }}>
+        <h2>Private Non-Competitive Milestones</h2>
+        <p style={{ color: "var(--cga-text-muted)", fontSize: "0.9rem" }}>
+          Visible only to you on this device—never ranked publicly and never used for Challenge scoring.
+        </p>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "0.75rem" }}>
+          {milestones.map((m) => (
+            <div
+              key={m.id}
+              style={{
+                padding: "0.75rem",
+                borderRadius: "8px",
+                background: "var(--cga-surface-elevated)",
+                border: `1px solid ${m.achieved ? "var(--cga-success)" : "var(--cga-border)"}`
+              }}
+            >
+              <span className="cga-badge">{m.achieved ? "Explored" : "Open"}</span>
+              <h3 style={{ margin: "0.4rem 0 0.25rem", fontSize: "1rem" }}>{m.title}</h3>
+              <p style={{ margin: 0, fontSize: "0.84rem", color: "var(--cga-text-muted)" }}>{m.description}</p>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <pre style={{ marginTop: "1.25rem", padding: "1rem", borderRadius: "8px", background: "var(--cga-bg)", overflowX: "auto", fontSize: "0.82rem" }}>
         {JSON.stringify(snapshot, null, 2)}

@@ -290,47 +290,54 @@
     "slug": "cosmic-neighbourhood",
     "order": 6,
     "title": "Our Cosmic Neighbourhood",
-    "subtitle": "Staged post-MVP module connecting local galaxies, groups, and large-scale cosmic structure",
-    "status": "staged",
+    "subtitle": "Connect our Milky Way, the Local Group, and distant galaxies like NGC 1300 in large-scale cosmic structure",
+    "status": "phase2_ready",
     "challengeRelevant": false,
     "learningObjectives": [
-      "Place individual galaxies like the Milky Way and NGC 1300 into cosmic groups and clusters.",
-      "Preview how multi-galaxy surveys reveal large-scale cosmic structure (post-MVP expansion)."
+      "Place the Milky Way within the Local Group alongside Andromeda and dwarf galaxies.",
+      "Compare local galaxy groups with more distant galaxies such as NGC 1300 in Eridanus.",
+      "Recognise how gravity organises galaxies into groups, clusters, and cosmic filaments."
     ],
-    "activityType": "staged_preview",
+    "activityType": "cosmic_neighbourhood",
     "mediaAssetIds": ["hst-acs-ngc1300-opo0501a"],
-    "citationIds": ["cit-nasa-galaxies"],
+    "citationIds": ["cit-nasa-galaxies", "cit-esa-ngc1300"],
     "depths": {
       "discover": {
-        "summary": "Coming after the Challenge MVP: zoom out from single galaxies to galaxy groups and cosmic neighbourhoods.",
-        "explanation": "Galaxies rarely live completely alone! Our Milky Way belongs to the Local Group alongside Andromeda and dozens of smaller galaxies. In this upcoming module, we will explore how galaxies interact in groups and clusters.",
+        "summary": "Zoom out from our Milky Way to meet our neighbouring galaxies in the Local Group and beyond.",
+        "explanation": "Galaxies rarely travel alone! Our Milky Way lives in a cosmic neighbourhood called the Local Group, sharing space with Andromeda and dozens of smaller galaxies. Farther out, galaxies like NGC 1300 belong to larger galaxy groups scattered across a vast cosmic web.",
         "keyTakeaways": [
-          "Galaxies form groups, clusters, and filaments across the universe.",
-          "This module is staged for Phase 2 expansion after the Challenge-ready MVP."
+          "The Milky Way and Andromeda are the two largest spirals in the Local Group.",
+          "Galaxies gather into groups and clusters held together by gravity.",
+          "Distant background smudges in deep Hubble photos are other galaxies far beyond NGC 1300."
         ],
         "guidedPrompts": [
-          "Revisit Modules 1–5 anytime, or share what you'd most like to explore in Our Cosmic Neighbourhood."
+          "Step through the Cosmic Neighbourhood scale explorer from the Milky Way out to NGC 1300.",
+          "Why do deep galaxy photos often show tiny galaxies in the background?"
         ]
       },
       "understand": {
-        "summary": "Staged Phase 2 preview: gravitational interactions, galaxy groups, and environmental effects.",
-        "explanation": "Galaxy morphology and star-formation history are shaped by environment—from isolated field galaxies to dense clusters. Module 6 will expand the Academy journey without changing the core Challenge MVP.",
+        "summary": "Explore gravitational hierarchies from the Local Group to galaxy groups and clusters.",
+        "explanation": "On megaparsec scales, gravity draws galaxies into bound groups (tens of galaxies, like our Local Group or the Eridanus Group hosting NGC 1300) and rich clusters (hundreds to thousands of galaxies). Interactions within groups can stir up gas, trigger star formation, and reshape spiral or irregular morphologies over billions of years.",
         "keyTakeaways": [
-          "Environment influences galaxy evolution.",
-          "Staged cleanly so Challenge learners can complete Modules 1–5 independently."
+          "Galaxy groups typically contain a few to a few dozen galaxies.",
+          "Gravitational interactions in groups can influence spiral arms and star formation.",
+          "Visual proximity in a 2D sky image does not prove two galaxies are at the same 3D distance."
         ],
         "guidedPrompts": [
-          "How might nearby galaxies affect a spiral galaxy's arms over cosmic time?"
+          "Compare a bound galaxy group with chance line-of-sight alignment in a 2D image.",
+          "How might galaxy environment shape morphology over cosmic time?"
         ]
       },
       "investigate": {
-        "summary": "Staged Phase 2 preview: connecting observational surveys to broader astrophysical inquiry.",
-        "explanation": "Future Phase 2 releases will expand multi-galaxy comparisons and optional research-community pathways while preserving strict provenance and non-coupled architecture.",
+        "summary": "Connect multi-galaxy environments, projection effects, and spectroscopic distance limits.",
+        "explanation": "Distinguishing true group members from foreground or background galaxies requires spectroscopic redshifts or independent distance indicators—not 2D optical images alone. In the Hubble NGC 1300 field, peripheral extended galaxies are background objects at much greater distances, illustrating the 3D depth of the cosmic web.",
         "keyTakeaways": [
-          "Phase 2 builds incrementally on the same schema and MCP UI architecture."
+          "2D imaging projects galaxies at vastly different distances onto one plane.",
+          "Spectroscopy and distance indicators are required to map 3D cosmic neighbourhoods.",
+          "Phase 2 builds on the same provenance and evidence-separation principles as Modules 1–5."
         ],
         "guidedPrompts": [
-          "Explore the Hubble NGC 1300 background field to preview how deep images capture distant cosmic neighbourhoods."
+          "What observational evidence would you need to test whether a small galaxy near NGC 1300 is a true companion or a background galaxy?"
         ]
       }
     }

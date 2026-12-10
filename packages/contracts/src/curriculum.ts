@@ -75,7 +75,7 @@ export const KnowledgeCheckSchema = z.object({
 });
 export type KnowledgeCheck = z.infer<typeof KnowledgeCheckSchema>;
 
-export const ModuleStatusSchema = z.enum(["mvp_ready", "staged"]);
+export const ModuleStatusSchema = z.enum(["mvp_ready", "phase2_ready", "staged"]);
 export type ModuleStatus = z.infer<typeof ModuleStatusSchema>;
 
 export const ActivityTypeSchema = z.enum([
@@ -84,6 +84,7 @@ export const ActivityTypeSchema = z.enum([
   "telescope_primer",
   "observation_explorer",
   "evidence_separator",
+  "cosmic_neighbourhood",
   "staged_preview"
 ]);
 export type ActivityType = z.infer<typeof ActivityTypeSchema>;

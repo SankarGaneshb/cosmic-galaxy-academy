@@ -3,11 +3,14 @@
 import { useEffect, useState } from "react";
 import type { ExplanationDepth, LocalProgressSnapshot } from "@academy/contracts";
 import {
+  addJournalEntry,
   createDefaultProgressSnapshot,
+  deleteJournalEntry,
   markCheckCompleted,
   markModuleVisited,
   parseProgressSnapshot,
-  setLearnerDepth
+  setLearnerDepth,
+  updateJournalEntry
 } from "@academy/learning-engine";
 
 const STORAGE_KEY = "cga-guest-progress-v1";
@@ -38,6 +41,11 @@ export function useGuestProgress() {
       }),
     visitModule: (slug: string) => update(markModuleVisited(snapshot, slug)),
     completeCheck: (checkId: string) => update(markCheckCompleted(snapshot, checkId)),
+    addJournal: (entry: { moduleSlug: string; title: string; notes: string }) =>
+      update(addJournalEntry(snapshot, entry)),
+    editJournal: (id: string, patch: { title: string; notes: string }) =>
+      update(updateJournalEntry(snapshot, id, patch)),
+    removeJournal: (id: string) => update(deleteJournalEntry(snapshot, id)),
     resetProgress: () => update(createDefaultProgressSnapshot())
   };
 }

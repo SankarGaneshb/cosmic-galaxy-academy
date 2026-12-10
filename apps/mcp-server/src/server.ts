@@ -19,7 +19,12 @@ import {
   StartActivityInputSchema,
   SubmitCheckInputSchema
 } from "@academy/contracts";
-import { evaluateKnowledgeCheck, recommendNextStep } from "@academy/learning-engine";
+import {
+  evaluateKnowledgeCheck,
+  getChallengeBridgeContract,
+  recommendNextStep
+} from "@academy/learning-engine";
+import { z } from "zod";
 import { ACADEMY_UI_RESOURCES, loadMcpUiHtml } from "@academy/mcp-ui";
 
 export function createAcademyMcpServer(): McpServer {
@@ -204,6 +209,27 @@ export function createAcademyMcpServer(): McpServer {
         structuredContent: { ...result },
         _meta: { ui: { resourceUri: "ui://academy/knowledge-check" } }
       };
+    }
+  );
+
+  // 8. Read-only: Optional Cosmic Galaxy Challenge learning bridge (#16)
+  server.tool(
+    "academy_get_challenge_bridge",
+    "Retrieve the optional, non-gated learning bridge for Cosmic Galaxy Challenge Mission 001 (read-only).",
+    { missionId: z.string().optional().default("mission-001") },
+    async ({ missionId }) => {
+      try {
+        const bridge = getChallengeBridgeContract(missionId);
+        return {
+          content: [{ type: "text", text: JSON.stringify(bridge, null, 2) }],
+          structuredContent: { ...bridge }
+        };
+      } catch (err) {
+        return {
+          isError: true,
+          content: [{ type: "text", text: err instanceof Error ? err.message : "Invalid missionId" }]
+        };
+      }
     }
   );
 

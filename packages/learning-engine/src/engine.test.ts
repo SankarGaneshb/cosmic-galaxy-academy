@@ -1,9 +1,15 @@
 import { describe, expect, it } from "vitest";
 import {
+  addJournalEntry,
+  computePrivateMilestones,
   createDefaultProgressSnapshot,
+  deleteJournalEntry,
   evaluateKnowledgeCheck,
+  getChallengeBridgeContract,
+  markModuleVisited,
   recommendNextStep,
-  toMinimalAIContext
+  toMinimalAIContext,
+  updateJournalEntry
 } from "./index.js";
 
 describe("Learning Engine", () => {
@@ -37,5 +43,31 @@ describe("Learning Engine", () => {
     });
     expect(ctx.aiConsentGranted).toBe(false);
     expect(Object.keys(ctx)).not.toContain("visitedModuleSlugs");
+  });
+
+  it("supports private Discovery Journal CRUD and non-competitive milestones", () => {
+    let snap = createDefaultProgressSnapshot();
+    snap = markModuleVisited(snap, "galaxy-drawing-studio");
+    snap = addJournalEntry(snap, {
+      moduleSlug: "read-galaxy-image",
+      title: "Dust lanes in NGC 1300",
+      notes: "Dark lanes trace along the straight bar."
+    });
+    expect(snap.journalEntries).toHaveLength(1);
+    const id = snap.journalEntries[0]!.id;
+    snap = updateJournalEntry(snap, id, { title: "Updated", notes: "Updated notes" });
+    expect(snap.journalEntries[0]!.title).toBe("Updated");
+    const milestones = computePrivateMilestones(snap);
+    expect(milestones.find((m) => m.id === "ms-first-sketch")?.achieved).toBe(true);
+    expect(milestones.find((m) => m.id === "ms-reflective-journaler")?.achieved).toBe(true);
+    snap = deleteJournalEntry(snap, id);
+    expect(snap.journalEntries).toHaveLength(0);
+  });
+
+  it("provides non-gated Mission 001 Challenge bridge contract", () => {
+    const bridge = getChallengeBridgeContract("mission-001");
+    expect(bridge.webObservationPath).toBe("/observe/ngc-1300");
+    expect(bridge.mcpResourceUri).toBe("ui://academy/observation-explorer");
+    expect(bridge.boundaryNote).toContain("never gate or score");
   });
 });
