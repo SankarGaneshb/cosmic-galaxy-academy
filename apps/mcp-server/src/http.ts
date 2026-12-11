@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { MCP_CONTRACT_VERSION } from "@academy/contracts";
+import { authorizeMcpHttpRequest } from "./auth.js";
 import { createAcademyMcpServer } from "./server.js";
 
 const PORT = Number(process.env.PORT ?? 3001);
@@ -19,6 +20,11 @@ const rateBuckets = new Map<string, { count: number; resetAt: number }>();
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+  if (rateBuckets.size > 1000) {
+    for (const [key, entry] of rateBuckets) {
+      if (now >= entry.resetAt) rateBuckets.delete(key);
+    }
+  }
   const bucket = rateBuckets.get(ip);
   if (!bucket || now >= bucket.resetAt) {
     rateBuckets.set(ip, { count: 1, resetAt: now + RATE_WINDOW_MS });
@@ -34,7 +40,7 @@ function applyCorsHeaders(reqOrigin: string | undefined, res: import("node:http"
     res.setHeader("Vary", "Origin");
   }
   res.setHeader("Access-Control-Allow-Methods", "GET, POST, DELETE, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept, Mcp-Session-Id");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Accept, Authorization, Mcp-Session-Id");
 }
 
 const httpServer = createServer(async (req, res) => {
@@ -62,6 +68,17 @@ const httpServer = createServer(async (req, res) => {
   }
 
   if (url.pathname === "/mcp") {
+    const auth = authorizeMcpHttpRequest(req);
+    if (!auth.authorized) {
+      const headers: Record<string, string> = { "Content-Type": "application/json" };
+      if (auth.status === 401) {
+        headers["WWW-Authenticate"] = 'Bearer realm="cosmic-galaxy-academy-mcp"';
+      }
+      res.writeHead(auth.status ?? 401, headers);
+      res.end(JSON.stringify({ error: auth.error ?? "Unauthorized" }));
+      return;
+    }
+
     const clientIp = req.socket.remoteAddress ?? "unknown";
     if (isRateLimited(clientIp)) {
       res.writeHead(429, { "Content-Type": "application/json" });
@@ -75,6 +92,20 @@ const httpServer = createServer(async (req, res) => {
       res.end(JSON.stringify({ error: "Request body too large" }));
       return;
     }
+
+    let receivedBytes = 0;
+    let bodyLimitExceeded = false;
+    req.on("data", (chunk: Buffer | string) => {
+      receivedBytes += typeof chunk === "string" ? Buffer.byteLength(chunk) : chunk.length;
+      if (!bodyLimitExceeded && receivedBytes > MAX_BODY_BYTES) {
+        bodyLimitExceeded = true;
+        if (!res.headersSent) {
+          res.writeHead(413, { "Content-Type": "application/json" });
+          res.end(JSON.stringify({ error: "Request body too large" }));
+        }
+        req.destroy();
+      }
+    });
 
     const server = createAcademyMcpServer();
     const transport = new StreamableHTTPServerTransport({});

@@ -26,6 +26,7 @@ import {
 } from "@academy/learning-engine";
 import { z } from "zod";
 import { ACADEMY_UI_RESOURCES, loadMcpUiHtml } from "@academy/mcp-ui";
+export { authorizeMcpHttpRequest, isLoopbackAddress } from "./auth.js";
 
 export function createAcademyMcpServer(): McpServer {
   const server = new McpServer({
