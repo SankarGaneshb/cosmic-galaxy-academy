@@ -52,7 +52,7 @@ function KnowledgeCheckMcpApp() {
 
   if (isCheckEvaluation(toolData)) {
     return (
-      <main style={{ padding: "1rem", background: "var(--cga-bg)", minHeight: "100vh", color: "var(--cga-text)" }}>
+      <main className="cga-mcp-shell">
         <section className="cga-card" aria-label="Evidence Check Feedback">
           <span className="cga-badge">{toolData.isEvidenceSupported ? "Evidence Supported" : "Revisit Evidence"}</span>
           <h2 style={{ margin: "0.5rem 0" }}>Evidence Check Feedback</h2>
@@ -69,18 +69,20 @@ function KnowledgeCheckMcpApp() {
   const check = isKnowledgeCheck(toolData) ? toolData : DEFAULT_CHECK;
 
   return (
-    <main style={{ padding: "1rem", background: "var(--cga-bg)", minHeight: "100vh" }}>
+    <main className="cga-mcp-shell">
       <KnowledgeCheckCard
         check={check}
-        onEvaluated={(checkId) => {
-          if (app && hostConnected) {
-            const firstOpt = check.options[0]?.id;
-            if (firstOpt) {
-              void app.callServerTool({
-                name: "academy_submit_check",
-                arguments: { checkId, selectedOptionId: firstOpt, confirmIntent: true }
-              });
-            }
+        onEvaluated={(checkId, _isSupported, details) => {
+          if (app && hostConnected && details?.selectedOptionId) {
+            void app.callServerTool({
+              name: "academy_submit_check",
+              arguments: {
+                checkId,
+                selectedOptionId: details.selectedOptionId,
+                ...(details.uncertaintyNote ? { uncertaintyNote: details.uncertaintyNote } : {}),
+                confirmIntent: true
+              }
+            });
           }
         }}
       />

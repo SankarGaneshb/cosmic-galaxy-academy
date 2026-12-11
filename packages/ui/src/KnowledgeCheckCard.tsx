@@ -3,14 +3,25 @@
 import React, { useState } from "react";
 import type { KnowledgeCheck } from "@academy/contracts";
 
+export interface KnowledgeCheckEvaluationDetails {
+  selectedOptionId: string;
+  uncertaintyNote?: string | undefined;
+  hintsUsed?: boolean | undefined;
+}
+
 export interface KnowledgeCheckCardProps {
   check: KnowledgeCheck;
-  onEvaluated?: (checkId: string, isEvidenceSupported: boolean) => void;
+  onEvaluated?: (
+    checkId: string,
+    isEvidenceSupported: boolean,
+    details?: KnowledgeCheckEvaluationDetails
+  ) => void;
 }
 
 export function KnowledgeCheckCard({ check, onEvaluated }: KnowledgeCheckCardProps) {
   const [selectedId, setSelectedId] = useState<string>("");
   const [showHint, setShowHint] = useState(false);
+  const [hintUsed, setHintUsed] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [uncertaintyNote, setUncertaintyNote] = useState("");
 
@@ -20,7 +31,12 @@ export function KnowledgeCheckCard({ check, onEvaluated }: KnowledgeCheckCardPro
     e.preventDefault();
     if (!selectedOption) return;
     setSubmitted(true);
-    onEvaluated?.(check.id, selectedOption.isEvidenceSupported);
+    const trimmedNote = uncertaintyNote.trim();
+    onEvaluated?.(check.id, selectedOption.isEvidenceSupported, {
+      selectedOptionId: selectedOption.id,
+      ...(trimmedNote ? { uncertaintyNote: trimmedNote } : {}),
+      hintsUsed: hintUsed
+    });
   }
 
   return (
@@ -89,7 +105,16 @@ export function KnowledgeCheckCard({ check, onEvaluated }: KnowledgeCheckCardPro
           <button type="submit" className="cga-btn cga-btn-primary" disabled={!selectedId}>
             Check Evidence
           </button>
-          <button type="button" className="cga-btn" onClick={() => setShowHint((h) => !h)}>
+          <button
+            type="button"
+            className="cga-btn"
+            onClick={() => {
+              setShowHint((h) => {
+                if (!h) setHintUsed(true);
+                return !h;
+              });
+            }}
+          >
             {showHint ? "Hide Hint" : "Ask for a Hint"}
           </button>
         </div>
