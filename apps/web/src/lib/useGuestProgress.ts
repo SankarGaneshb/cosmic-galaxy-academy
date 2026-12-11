@@ -7,8 +7,11 @@ import {
   createDefaultProgressSnapshot,
   deleteJournalEntry,
   markCheckCompleted,
+  markModuleAttempted,
+  markModuleCompleted,
   markModuleVisited,
   parseProgressSnapshot,
+  recordCheckAttempt,
   setLearnerDepth,
   updateJournalEntry
 } from "@academy/learning-engine";
@@ -57,7 +60,19 @@ export function useGuestProgress() {
       [update]
     ),
     visitModule: useCallback((slug: string) => update((prev) => markModuleVisited(prev, slug)), [update]),
+    attemptModule: useCallback((slug: string) => update((prev) => markModuleAttempted(prev, slug)), [update]),
+    completeModule: useCallback((slug: string) => update((prev) => markModuleCompleted(prev, slug)), [update]),
     completeCheck: useCallback((checkId: string) => update((prev) => markCheckCompleted(prev, checkId)), [update]),
+    recordCheck: useCallback(
+      (input: {
+        moduleSlug: string;
+        checkId: string;
+        isEvidenceSupported: boolean;
+        uncertaintyUsed?: boolean;
+        hintsUsed?: boolean;
+      }) => update((prev) => recordCheckAttempt(prev, input)),
+      [update]
+    ),
     addJournal: useCallback(
       (entry: { moduleSlug: string; title: string; notes: string }) =>
         update((prev) => addJournalEntry(prev, entry)),

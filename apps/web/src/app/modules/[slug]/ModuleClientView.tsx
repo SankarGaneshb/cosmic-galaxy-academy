@@ -32,7 +32,14 @@ export function ModuleClientView({
   ngcProvenance?: MediaAssetProvenance | undefined;
 }) {
   const router = useRouter();
-  const { snapshot, setDepth, setAiConsent, visitModule, completeCheck } = useGuestProgress();
+  const {
+    snapshot,
+    setDepth,
+    setAiConsent,
+    visitModule,
+    attemptModule,
+    recordCheck
+  } = useGuestProgress();
   const depth = snapshot.preferences.depth;
   const depthContent = mod.depths[depth];
 
@@ -42,10 +49,19 @@ export function ModuleClientView({
     }
   }, [mod.slug, snapshot.visitedModuleSlugs, visitModule]);
 
+  const latestModuleCheck = checks
+    .map((chk) => snapshot.checkOutcomes[chk.id])
+    .find((outcome) => outcome !== undefined);
+
   const recommendation = recommendNextStep({
     currentModuleSlug: mod.slug,
     depth,
-    completedModuleSlugs: snapshot.visitedModuleSlugs
+    visitedModuleSlugs: snapshot.visitedModuleSlugs,
+    attemptedModuleSlugs: snapshot.attemptedModuleSlugs,
+    completedModuleSlugs: snapshot.completedModuleSlugs,
+    recentCheckSupported: latestModuleCheck?.lastSupported,
+    uncertaintyNoted: latestModuleCheck?.uncertaintyUsed,
+    hintsUsed: latestModuleCheck?.hintsUsed ? 1 : 0
   });
 
   async function askCompanion(question: string): Promise<GroundedAIResponse> {
@@ -100,7 +116,10 @@ export function ModuleClientView({
       </section>
 
       {mod.activityType === "galaxy_drawing_studio" && (
-        <GalaxyDrawingStudio onTransitionToObservation={() => router.push("/observe/ngc-1300")} />
+        <GalaxyDrawingStudio
+          onStateSummaryChange={() => attemptModule(mod.slug)}
+          onTransitionToObservation={() => router.push("/observe/ngc-1300")}
+        />
       )}
 
       {(mod.activityType === "observation_explorer" || mod.activityType === "evidence_separator") && ngcProvenance && (
@@ -115,7 +134,15 @@ export function ModuleClientView({
         <KnowledgeCheckCard
           key={chk.id}
           check={chk}
-          onEvaluated={(id, ok) => { if (ok) completeCheck(id); }}
+          onEvaluated={(id, ok, details) => {
+            recordCheck({
+              moduleSlug: mod.slug,
+              checkId: id,
+              isEvidenceSupported: ok,
+              uncertaintyUsed: Boolean(details?.uncertaintyNote),
+              hintsUsed: Boolean(details?.hintsUsed)
+            });
+          }}
         />
       ))}
 
@@ -129,17 +156,34 @@ export function ModuleClientView({
       />
 
       <section className="cga-card">
-        <span className="cga-badge">Suggested Next Step</span>
+        <span className="cga-badge">
+          Suggested Next Step • {recommendation.suggestedDepth} depth • {recommendation.suggestedActivityVariation.replace("_", " ")}
+        </span>
         <p style={{ margin: "0.5rem 0" }}>
           <strong>Next up:</strong> {recommendation.recommendedTitle} — {recommendation.rationale}
         </p>
-        <button
-          type="button"
-          className="cga-btn"
-          onClick={() => router.push(`/modules/${recommendation.recommendedModuleSlug}`)}
-        >
-          Go to {recommendation.recommendedTitle} →
-        </button>
+        <div style={{ display: "flex", gap: "0.5rem", flexWrap: "wrap" }}>
+          <button
+            type="button"
+            className="cga-btn cga-btn-primary"
+            onClick={() => {
+              setDepth(recommendation.suggestedDepth);
+              router.push(`/modules/${recommendation.recommendedModuleSlug}`);
+            }}
+          >
+            Go to {recommendation.recommendedTitle} →
+          </button>
+          {recommendation.alternatives.map((alt) => (
+            <button
+              key={alt.moduleSlug}
+              type="button"
+              className="cga-btn"
+              onClick={() => router.push(`/modules/${alt.moduleSlug}`)}
+            >
+              Or try: {alt.title}
+            </button>
+          ))}
+        </div>
       </section>
     </main>
   );

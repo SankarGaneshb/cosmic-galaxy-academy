@@ -35,8 +35,14 @@ export const AskCompanionInputSchema = z.object({
 export const RecommendNextInputSchema = z.object({
   currentModuleSlug: z.string().min(1),
   depth: ExplanationDepthSchema.optional().default("discover"),
+  visitedModuleSlugs: z.array(z.string()).optional().default([]),
+  attemptedModuleSlugs: z.array(z.string()).optional().default([]),
   completedModuleSlugs: z.array(z.string()).optional().default([]),
-  curiosityTopic: z.string().max(200).optional()
+  curiosityTopic: z.string().max(200).optional(),
+  recentCheckSupported: z.boolean().optional(),
+  uncertaintyNoted: z.boolean().optional(),
+  hintsUsed: z.number().int().min(0).optional(),
+  activityStateSummary: z.string().max(500).optional()
 });
 
 export const StartActivityInputSchema = z.object({

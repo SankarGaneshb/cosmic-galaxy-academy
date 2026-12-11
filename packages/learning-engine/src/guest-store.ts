@@ -15,7 +15,10 @@ export function createDefaultProgressSnapshot(): LocalProgressSnapshot {
       aiExternalConsent: false
     },
     visitedModuleSlugs: [],
+    attemptedModuleSlugs: [],
+    completedModuleSlugs: [],
     completedCheckIds: [],
+    checkOutcomes: {},
     journalEntries: [],
     updatedAt: new Date().toISOString()
   };
@@ -40,6 +43,63 @@ export function markModuleVisited(
     ...snapshot,
     visitedModuleSlugs: visited,
     lastModuleSlug: moduleSlug,
+    updatedAt: new Date().toISOString()
+  };
+}
+
+export function markModuleAttempted(
+  snapshot: LocalProgressSnapshot,
+  moduleSlug: string
+): LocalProgressSnapshot {
+  const attempted = snapshot.attemptedModuleSlugs.includes(moduleSlug)
+    ? snapshot.attemptedModuleSlugs
+    : [...snapshot.attemptedModuleSlugs, moduleSlug];
+  return {
+    ...markModuleVisited(snapshot, moduleSlug),
+    attemptedModuleSlugs: attempted,
+    updatedAt: new Date().toISOString()
+  };
+}
+
+export function markModuleCompleted(
+  snapshot: LocalProgressSnapshot,
+  moduleSlug: string
+): LocalProgressSnapshot {
+  const completed = snapshot.completedModuleSlugs.includes(moduleSlug)
+    ? snapshot.completedModuleSlugs
+    : [...snapshot.completedModuleSlugs, moduleSlug];
+  return {
+    ...markModuleAttempted(snapshot, moduleSlug),
+    completedModuleSlugs: completed,
+    updatedAt: new Date().toISOString()
+  };
+}
+
+export function recordCheckAttempt(
+  snapshot: LocalProgressSnapshot,
+  input: {
+    moduleSlug: string;
+    checkId: string;
+    isEvidenceSupported: boolean;
+    uncertaintyUsed?: boolean;
+    hintsUsed?: boolean;
+  }
+): LocalProgressSnapshot {
+  const prev = snapshot.checkOutcomes[input.checkId];
+  const nextSnapshot = input.isEvidenceSupported
+    ? markModuleCompleted(markCheckCompleted(snapshot, input.checkId), input.moduleSlug)
+    : markModuleAttempted(snapshot, input.moduleSlug);
+  return {
+    ...nextSnapshot,
+    checkOutcomes: {
+      ...nextSnapshot.checkOutcomes,
+      [input.checkId]: {
+        attempts: (prev?.attempts ?? 0) + 1,
+        lastSupported: input.isEvidenceSupported,
+        uncertaintyUsed: Boolean(input.uncertaintyUsed ?? prev?.uncertaintyUsed),
+        hintsUsed: Boolean(input.hintsUsed ?? prev?.hintsUsed)
+      }
+    },
     updatedAt: new Date().toISOString()
   };
 }

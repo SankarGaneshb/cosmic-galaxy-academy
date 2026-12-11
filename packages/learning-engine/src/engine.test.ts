@@ -70,4 +70,32 @@ describe("Learning Engine", () => {
     expect(bridge.mcpResourceUri).toBe("ui://academy/observation-explorer");
     expect(bridge.boundaryNote).toContain("never gate or score");
   });
+
+  it("adapts depth and activity variation based on learner check and uncertainty signals (#27)", () => {
+    const scaffold = recommendNextStep({
+      currentModuleSlug: "meet-the-galaxies",
+      depth: "understand",
+      visitedModuleSlugs: ["galaxy-drawing-studio", "meet-the-galaxies"],
+      completedModuleSlugs: [],
+      recentCheckSupported: false,
+      uncertaintyNoted: true
+    });
+    expect(scaffold.recommendedModuleSlug).toBe("meet-the-galaxies");
+    expect(scaffold.suggestedDepth).toBe("discover");
+    expect(scaffold.interpretedSignal).toBe("needs_scaffolding");
+    expect(scaffold.suggestedActivityVariation).toBe("hint_review");
+    expect(scaffold.alternatives.length).toBeGreaterThan(0);
+
+    const mastery = recommendNextStep({
+      currentModuleSlug: "meet-the-galaxies",
+      depth: "discover",
+      completedModuleSlugs: ["meet-the-galaxies"],
+      recentCheckSupported: true,
+      uncertaintyNoted: false,
+      hintsUsed: 0
+    });
+    expect(mastery.suggestedDepth).toBe("understand");
+    expect(mastery.interpretedSignal).toBe("mastery_ready");
+    expect(mastery.recommendedModuleSlug).not.toBe("meet-the-galaxies");
+  });
 });

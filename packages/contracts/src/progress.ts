@@ -22,11 +22,22 @@ export const JournalEntrySchema = z.object({
 });
 export type JournalEntry = z.infer<typeof JournalEntrySchema>;
 
+export const CheckOutcomeSchema = z.object({
+  attempts: z.number().int().min(1),
+  lastSupported: z.boolean(),
+  uncertaintyUsed: z.boolean().default(false),
+  hintsUsed: z.boolean().default(false)
+});
+export type CheckOutcome = z.infer<typeof CheckOutcomeSchema>;
+
 export const LocalProgressSnapshotSchema = z.object({
   version: z.literal("1.0.0"),
   preferences: LearnerPreferencesSchema,
   visitedModuleSlugs: z.array(z.string()),
+  attemptedModuleSlugs: z.array(z.string()).default([]),
+  completedModuleSlugs: z.array(z.string()).default([]),
   completedCheckIds: z.array(z.string()),
+  checkOutcomes: z.record(z.string(), CheckOutcomeSchema).default({}),
   journalEntries: z.array(JournalEntrySchema).default([]),
   lastModuleSlug: z.string().optional(),
   updatedAt: z.string()
