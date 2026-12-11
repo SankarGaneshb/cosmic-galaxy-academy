@@ -137,9 +137,9 @@ export function GalaxyDrawingStudio({
 
       {mode === "guided" && (
         <ol style={{ margin: "0.85rem 0", paddingLeft: "1.25rem", color: "var(--cga-text-muted)", fontSize: "0.9rem" }}>
-          <li>Add a bright central bulge (and optional stellar bar).</li>
-          <li>Place sweeping spiral arms from the centre or bar ends.</li>
-          <li>Click the canvas (or use &ldquo;Add Star (Keyboard)&rdquo;) to sprinkle stars, then compare with real Hubble NGC 1300.</li>
+          <li>Start with stars: click the canvas (or use &ldquo;Add Star (Keyboard)&rdquo;) to sprinkle stars.</li>
+          <li>Create the bright centre: add a central bulge (and optional stellar bar).</li>
+          <li>Draw spiral arms sweeping from the centre or bar ends, then compare with real Hubble NGC 1300.</li>
         </ol>
       )}
 
@@ -226,11 +226,9 @@ export function GalaxyDrawingStudio({
           <circle cx="200" cy="130" r="24" fill="#ffe7a8" opacity="0.95" />
         )}
         {current.stars.map((s) => (
-          <g key={s.id} transform={`translate(${s.x}, ${s.y})`}>
-            <polygon
-              points="0,-7 2,-2 7,0 2,2 0,7 -2,2 -7,0 -2,-2"
-              fill={s.kind === "knot" ? "#67b7ff" : "#ffffff"}
-            />
+          <g key={s.id} transform={`translate(${s.x}, ${s.y})`} fill={s.kind === "knot" ? "#67b7ff" : "#ffffff"}>
+            <polygon points="0,-7 6,3.5 -6,3.5" />
+            <polygon points="0,7 6,-3.5 -6,-3.5" />
           </g>
         ))}
       </svg>
