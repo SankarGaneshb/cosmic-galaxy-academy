@@ -12,7 +12,7 @@
     }
   },
   "scripts": {
-    "build": "vite build && tsc -p tsconfig.json",
+    "build": "node scripts/build-bundles.mjs && tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint src"
   },

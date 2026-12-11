@@ -17,9 +17,10 @@
     "lint": "pnpm -r lint",
     "typecheck": "pnpm -r typecheck",
     "validate:content": "pnpm --filter @academy/content validate",
-    "test": "vitest run",
+    "test": "vitest run --exclude '**/e2e/**'",
     "test:eval": "pnpm --filter @academy/eval test:eval",
-    "test:conformance": "pnpm --filter @academy/eval test:conformance"
+    "test:conformance": "pnpm --filter @academy/eval test:conformance",
+    "test:ui": "pnpm --filter @academy/eval test:ui"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",

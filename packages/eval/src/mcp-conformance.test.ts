@@ -2,7 +2,8 @@ import { describe, expect, it } from "vitest";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { InMemoryTransport } from "@modelcontextprotocol/sdk/inMemory.js";
 import { ACADEMY_UI_RESOURCES, loadMcpUiHtml } from "@academy/mcp-ui";
-import { createAcademyMcpServer } from "@academy/mcp-server";
+import { authorizeMcpHttpRequest, createAcademyMcpServer } from "@academy/mcp-server";
+import type { IncomingMessage } from "node:http";
 
 describe("MCP Apps UI & Server Conformance Suite (#23, #24)", () => {
   it("packages all 4 ui:// HTML bundles as self-contained HTML", () => {
@@ -11,6 +12,8 @@ describe("MCP Apps UI & Server Conformance Suite (#23, #24)", () => {
       const html = loadMcpUiHtml(res.uri);
       expect(html.toLowerCase()).toContain("<!doctype html>");
       expect(html).toContain("<div id=\"root\"></div>");
+      expect(html).not.toContain("<link rel=\"modulepreload\"");
+      expect(html).not.toMatch(/from\s*["']\.\.?\//);
     }
   });
 
@@ -69,5 +72,27 @@ describe("MCP Apps UI & Server Conformance Suite (#23, #24)", () => {
     } finally {
       await Promise.all([client.close(), server.close()]);
     }
+  });
+
+  it("enforces fail-closed Bearer auth on remote HTTP MCP requests (#29)", () => {
+    const mkReq = (headers: Record<string, string>, remoteAddress = "203.0.113.10"): IncomingMessage =>
+      ({ headers, socket: { remoteAddress } }) as unknown as IncomingMessage;
+
+    expect(authorizeMcpHttpRequest(mkReq({}), { authToken: "" }).authorized).toBe(false);
+    expect(authorizeMcpHttpRequest(mkReq({}), { authToken: "secret-token" }).status).toBe(401);
+    expect(
+      authorizeMcpHttpRequest(mkReq({ authorization: "Bearer wrong-token" }), { authToken: "secret-token" })
+        .authorized
+    ).toBe(false);
+    expect(
+      authorizeMcpHttpRequest(mkReq({ authorization: "Bearer secret-token" }), { authToken: "secret-token" })
+        .authorized
+    ).toBe(true);
+    expect(
+      authorizeMcpHttpRequest(mkReq({}, "127.0.0.1"), {
+        authToken: "",
+        allowUnauthenticatedLocal: true
+      }).authorized
+    ).toBe(true);
   });
 });

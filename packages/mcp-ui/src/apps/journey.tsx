@@ -43,7 +43,7 @@ function JourneyMcpApp() {
   }, [app, hostConnected]);
 
   return (
-    <main style={{ padding: "1rem", background: "var(--cga-bg)", minHeight: "100vh", color: "var(--cga-text)", display: "grid", gap: "1rem" }}>
+    <main className="cga-mcp-shell">
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem" }}>
         <div>
           <span className="cga-badge">{hostConnected ? "Connected to Learning Assistant" : "Offline Preview"}</span>

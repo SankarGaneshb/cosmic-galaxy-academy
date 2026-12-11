@@ -8,18 +8,21 @@
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "lint": "eslint src",
     "test:eval": "vitest run src/ai-eval.test.ts",
-    "test:conformance": "vitest run src/mcp-conformance.test.ts"
+    "test:conformance": "vitest run src/mcp-conformance.test.ts",
+    "test:ui": "playwright test"
   },
   "dependencies": {
     "@academy/ai": "workspace:*",
     "@academy/content": "workspace:*",
     "@academy/contracts": "workspace:*",
     "@academy/learning-engine": "workspace:*",
-    "@academy/mcp-ui": "workspace:*",
     "@academy/mcp-server": "workspace:*",
+    "@academy/mcp-ui": "workspace:*",
     "@modelcontextprotocol/sdk": "^1.12.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
     "typescript": "^5.7.2",
     "vitest": "^2.1.8"
   }

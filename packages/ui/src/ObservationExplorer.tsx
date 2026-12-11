@@ -78,39 +78,32 @@ export function ObservationExplorer({ provenance, imageSrc }: ObservationExplore
         </button>
       </div>
 
-      <div
-        tabIndex={0}
-        role="region"
-        aria-label="Zoomable NGC 1300 observation viewport. Use +, -, arrow keys, or drag when zoomed."
-        onKeyDown={handleKeyDown}
-        onPointerDown={(e) => {
-          if (zoom <= 1) return;
-          dragOriginRef.current = { x: e.clientX, y: e.clientY, panX, panY };
-          e.currentTarget.setPointerCapture(e.pointerId);
-        }}
-        onPointerMove={(e) => {
-          if (!dragOriginRef.current || zoom <= 1) return;
-          const dx = ((e.clientX - dragOriginRef.current.x) / e.currentTarget.clientWidth) * 100;
-          const dy = ((e.clientY - dragOriginRef.current.y) / e.currentTarget.clientHeight) * 100;
-          setPanX(Math.max(-40, Math.min(40, +(dragOriginRef.current.panX + dx).toFixed(1))));
-          setPanY(Math.max(-40, Math.min(40, +(dragOriginRef.current.panY + dy).toFixed(1))));
-        }}
-        onPointerUp={() => {
-          dragOriginRef.current = null;
-        }}
-        style={{
-          position: "relative",
-          overflow: "hidden",
-          borderRadius: "10px",
-          border: "1px solid var(--cga-border)",
-          background: "#02040a",
-          height: "clamp(380px, 65vh, 740px)",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          cursor: zoom > 1 ? "grab" : "default"
-        }}
-      >
+      <div className="cga-observer-layout">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Zoomable NGC 1300 observation viewport. Use +, -, arrow keys, or drag when zoomed."
+          className="cga-observer-viewport"
+          onKeyDown={handleKeyDown}
+          onPointerDown={(e) => {
+            if (zoom <= 1) return;
+            dragOriginRef.current = { x: e.clientX, y: e.clientY, panX, panY };
+            e.currentTarget.setPointerCapture(e.pointerId);
+          }}
+          onPointerMove={(e) => {
+            if (!dragOriginRef.current || zoom <= 1) return;
+            const dx = ((e.clientX - dragOriginRef.current.x) / e.currentTarget.clientWidth) * 100;
+            const dy = ((e.clientY - dragOriginRef.current.y) / e.currentTarget.clientHeight) * 100;
+            setPanX(Math.max(-40, Math.min(40, +(dragOriginRef.current.panX + dx).toFixed(1))));
+            setPanY(Math.max(-40, Math.min(40, +(dragOriginRef.current.panY + dy).toFixed(1))));
+          }}
+          onPointerUp={() => {
+            dragOriginRef.current = null;
+          }}
+          style={{
+            cursor: zoom > 1 ? "grab" : "default"
+          }}
+        >
         <img
           src={imageSrc}
           alt={`${provenance.targetObject} observed by ${provenance.instrument}`}
@@ -174,29 +167,30 @@ export function ObservationExplorer({ provenance, imageSrc }: ObservationExplore
         </div>
       </div>
 
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.6rem", marginTop: "0.75rem" }}>
-        <p style={{ margin: 0, fontSize: "0.9rem", color: "var(--cga-accent-strong)" }}>
-          <strong>Focus:</strong> {activeNote}
-        </p>
-        <div role="group" aria-label="Region presets" style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
-          {REGIONS.map((r) => (
-            <button
-              key={r.id}
-              type="button"
-              className={`cga-btn ${activeRegionId === r.id ? "cga-btn-primary" : ""}`}
-              onClick={() => {
-                setZoom(r.zoom);
-                setPanX(r.panX);
-                setPanY(r.panY);
-                setActiveRegionId(r.id);
-                setActiveNote(r.note);
-              }}
-              style={{ padding: "0.35rem 0.7rem", fontSize: "0.84rem" }}
-            >
-              {r.label}
-            </button>
-          ))}
-        </div>
+        <aside style={{ display: "grid", gap: "0.75rem" }}>
+          <div role="group" aria-label="Region presets" style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
+            {REGIONS.map((r) => (
+              <button
+                key={r.id}
+                type="button"
+                className={`cga-btn ${activeRegionId === r.id ? "cga-btn-primary" : ""}`}
+                onClick={() => {
+                  setZoom(r.zoom);
+                  setPanX(r.panX);
+                  setPanY(r.panY);
+                  setActiveRegionId(r.id);
+                  setActiveNote(r.note);
+                }}
+                style={{ padding: "0.35rem 0.7rem", fontSize: "0.84rem" }}
+              >
+                {r.label}
+              </button>
+            ))}
+          </div>
+          <p style={{ margin: 0, fontSize: "0.9rem", color: "var(--cga-accent-strong)", lineHeight: 1.5 }}>
+            <strong>Focus:</strong> {activeNote}
+          </p>
+        </aside>
       </div>
 
       {showProvenance && (

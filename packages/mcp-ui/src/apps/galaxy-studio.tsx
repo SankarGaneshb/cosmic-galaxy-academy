@@ -10,7 +10,7 @@ function GalaxyStudioMcpApp() {
   const [provenance, setProvenance] = useState<MediaAssetProvenance | null>(null);
 
   return (
-    <main style={{ padding: "1rem", background: "var(--cga-bg)", minHeight: "100vh", display: "grid", gap: "1rem" }}>
+    <main className="cga-mcp-shell">
       <GalaxyDrawingStudio
         onTransitionToObservation={() => {
           if (app && hostConnected) {

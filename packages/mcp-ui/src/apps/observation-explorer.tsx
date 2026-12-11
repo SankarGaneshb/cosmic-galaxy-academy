@@ -33,7 +33,7 @@ function ObservationMcpApp() {
   const provenance = (toolData as MediaAssetProvenance | null) ?? DEFAULT_PROVENANCE;
 
   return (
-    <main style={{ padding: "1rem", background: "var(--cga-bg)", minHeight: "100vh" }}>
+    <main className="cga-mcp-shell">
       <ObservationExplorer
         provenance={provenance}
         imageSrc={provenance.localAssetPath.startsWith("http") ? provenance.localAssetPath : "https://cdn.esahubble.org/archives/images/screen/opo0501a.jpg"}
