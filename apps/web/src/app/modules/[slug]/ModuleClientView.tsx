@@ -18,7 +18,10 @@ import {
   KnowledgeCheckCard,
   ObservationExplorer
 } from "@academy/ui";
+import { withBasePath } from "../../../lib/basePath";
 import { useGuestProgress } from "../../../lib/useGuestProgress";
+
+const isStaticPilot = process.env.NEXT_PUBLIC_STATIC_EXPORT === "true";
 
 export function ModuleClientView({
   mod,
@@ -123,7 +126,7 @@ export function ModuleClientView({
       )}
 
       {(mod.activityType === "observation_explorer" || mod.activityType === "evidence_separator") && ngcProvenance && (
-        <ObservationExplorer provenance={ngcProvenance} imageSrc={ngcProvenance.localAssetPath} />
+        <ObservationExplorer provenance={ngcProvenance} imageSrc={withBasePath(ngcProvenance.localAssetPath)} />
       )}
 
       {mod.activityType === "cosmic_neighbourhood" && (
@@ -146,14 +149,28 @@ export function ModuleClientView({
         />
       ))}
 
-      <AICompanionPanel
-        moduleSlug={mod.slug}
-        depth={depth}
-        aiConsentGranted={snapshot.preferences.aiExternalConsent}
-        onConsentChange={setAiConsent}
-        onAsk={askCompanion}
-        onSelectAction={() => router.push(`/modules/${recommendation.recommendedModuleSlug}`)}
-      />
+      {isStaticPilot ? (
+        <section className="cga-card" aria-label="AI Learning Companion">
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.5rem" }}>
+            <h3 style={{ margin: 0 }}>AI Learning Companion</h3>
+            <span className="cga-badge">Coming Soon</span>
+          </div>
+          <p style={{ margin: "0.6rem 0 0", color: "var(--cga-text-muted)", lineHeight: 1.55 }}>
+            Interactive AI-guided Q&amp;A is upcoming in a future release. In this pilot, you can explore all
+            lessons, guided prompts, the Galaxy Drawing Studio, Hubble NGC 1300 observations, and knowledge checks
+            directly.
+          </p>
+        </section>
+      ) : (
+        <AICompanionPanel
+          moduleSlug={mod.slug}
+          depth={depth}
+          aiConsentGranted={snapshot.preferences.aiExternalConsent}
+          onConsentChange={setAiConsent}
+          onAsk={askCompanion}
+          onSelectAction={() => router.push(`/modules/${recommendation.recommendedModuleSlug}`)}
+        />
+      )}
 
       <section className="cga-card">
         <span className="cga-badge">

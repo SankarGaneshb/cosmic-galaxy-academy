@@ -1,6 +1,10 @@
-import { getChecksForModule, getModuleBySlug } from "@academy/content";
+import { getChecksForModule, getModuleBySlug, modules } from "@academy/content";
 import { KnowledgeCheckCard } from "@academy/ui";
 import { notFound } from "next/navigation";
+
+export function generateStaticParams() {
+  return modules.map((mod) => ({ moduleSlug: mod.slug }));
+}
 
 export default async function ModuleChecksPage({
   params

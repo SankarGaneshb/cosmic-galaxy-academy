@@ -3,9 +3,14 @@ import {
   getChecksForModule,
   getCitationById,
   getModuleBySlug,
-  getProvenanceById
+  getProvenanceById,
+  modules
 } from "@academy/content";
 import { ModuleClientView } from "./ModuleClientView";
+
+export function generateStaticParams() {
+  return modules.map((mod) => ({ slug: mod.slug }));
+}
 
 export default async function ModulePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
